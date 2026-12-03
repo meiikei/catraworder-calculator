@@ -548,6 +548,10 @@ hr{
   .choice-menu{min-width:100%}
 }
 
+.price-save-row{display:flex;margin-top:16px}
+.price-save-btn{width:100%;min-width:0;padding:14px 16px}
+
+
 
 /* ===== v11 visual refinement: softer hierarchy, fewer nested outlines ===== */
 :root{
@@ -1483,40 +1487,40 @@ const STORAGE_KEY='catRawCalcV26';
 const LEGACY_STORAGE_KEY='catRawCalc';
 const LB=453.592;
 let products = [
-  {id:'chicken_thigh',name:'雞上髀連皮',cat:'高脂肉',unitLabel:'2kg/包',unitG:2000,price:118},
-  {id:'pork_shank',name:'Batalle 豬展',cat:'高脂肉',unitLabel:'1lb',unitG:LB,price:48},
+  {id:'chicken_thigh',name:'泰國無激素無骨連皮雞上髀肉',cat:'高脂肉',unitLabel:'2kg/包',unitG:2000,price:118},
+  {id:'pork_shank',name:'西班牙Batalle白豚豬展',cat:'高脂肉',unitLabel:'1lb',unitG:LB,price:52},
 
-  {id:'chicken_breast',name:'雞胸',cat:'低脂肉',unitLabel:'1kg/包',unitG:1000,price:88},
-  {id:'beef_knuckle_br',name:'巴西牛冧',cat:'低脂肉',unitLabel:'1lb',unitG:LB,price:55},
-  {id:'beef_knuckle_nz',name:'NZ Silver Fern 牛冧',cat:'低脂肉',unitLabel:'1lb',unitG:LB,price:67},
-  {id:'pork_tenderloin',name:'PF 豬柳',cat:'低脂肉',unitLabel:'1lb',unitG:LB,price:68},
-  {id:'turkey_breast',name:'火雞胸',cat:'低脂肉',unitLabel:'1lb',unitG:LB,price:78},
-  {id:'venison',name:'鹿肩肉',cat:'低脂肉',unitLabel:'1lb',unitG:LB,price:98},
-  {id:'beef_tenderloin',name:'NZ 牛柳',cat:'低脂肉',unitLabel:'1lb',unitG:LB,price:138},
-  {id:'duck_breast',name:'去皮鴨胸',cat:'低脂肉',unitLabel:'2包 (約260–360g)',unitG:310,price:85},
-  {id:'lamb_tenderloin',name:'羊柳',cat:'低脂肉',unitLabel:'1kg',unitG:1000,price:185},
+  {id:'chicken_breast',name:'泰國雞胸',cat:'低脂肉',unitLabel:'1kg/包',unitG:1000,price:88},
+  {id:'beef_knuckle_br',name:'巴西Frigon牛冧',cat:'低脂肉',unitLabel:'1lb',unitG:LB,price:58},
+  {id:'beef_knuckle_nz',name:'紐西蘭Silver Fern草飼牛冧',cat:'低脂肉',unitLabel:'1lb',unitG:LB,price:70},
+  {id:'pork_tenderloin',name:'美國 PF 豬柳',cat:'低脂肉',unitLabel:'1lb',unitG:LB,price:68},
+  {id:'turkey_breast',name:'歐洲火雞胸',cat:'低脂肉',unitLabel:'1lb',unitG:LB,price:78},
+  {id:'venison',name:'紐西蘭Silver Fern無骨鹿肩肉',cat:'低脂肉',unitLabel:'1lb',unitG:LB,price:105},
+  {id:'beef_tenderloin',name:'紐西蘭草飼牛柳',cat:'低脂肉',unitLabel:'1lb',unitG:LB,price:138},
+  {id:'duck_breast',name:'泰國去皮鴨胸',cat:'低脂肉',unitLabel:'2包 (約260–360g)',unitG:310,price:85},
+  {id:'lamb_tenderloin',name:'清真羊柳',cat:'低脂肉',unitLabel:'1kg',unitG:1000,price:185},
 
-  {id:'beef_heart',name:'牛心',cat:'肌肉內臟',unitLabel:'100g',unitG:100,price:20},
-  {id:'pork_heart',name:'豬心',cat:'肌肉內臟',unitLabel:'100g',unitG:100,price:20},
-  {id:'chicken_heart',name:'雞心',cat:'肌肉內臟',unitLabel:'10粒',unitG:180,price:50,pcs:10},
-  {id:'duck_heart',name:'鴨心',cat:'肌肉內臟',unitLabel:'10粒',unitG:180,price:88,pcs:10},
-  {id:'beef_tripe',name:'牛草胃',cat:'肌肉內臟',unitLabel:'100g',unitG:100,price:30},
-  {id:'duck_gizzard',name:'鴨胗',cat:'肌肉內臟',unitLabel:'100g',unitG:100,price:30},
-  {id:'turkey_gizzard',name:'火雞胗',cat:'肌肉內臟',unitLabel:'100g',unitG:100,price:25},
-  {id:'ox_tongue',name:'牛舌',cat:'肌肉內臟',unitLabel:'100g',unitG:100,price:20},
-  {id:'beef_lung',name:'牛肺',cat:'肌肉內臟',unitLabel:'100g',unitG:100,price:20},
+  {id:'beef_heart',name:'本地牛心',cat:'肌肉內臟',unitLabel:'100g',unitG:100,price:20},
+  {id:'pork_heart',name:'本地豬心',cat:'肌肉內臟',unitLabel:'100g',unitG:100,price:20},
+  {id:'chicken_heart',name:'本地雞心',cat:'肌肉內臟',unitLabel:'10粒',unitG:180,price:50,pcs:10},
+  {id:'duck_heart',name:'本地鴨心',cat:'肌肉內臟',unitLabel:'10粒',unitG:180,price:88,pcs:10},
+  {id:'beef_tripe',name:'本地牛草胃',cat:'肌肉內臟',unitLabel:'100g',unitG:100,price:30},
+  {id:'duck_gizzard',name:'本地鴨胗',cat:'肌肉內臟',unitLabel:'100g',unitG:100,price:30},
+  {id:'turkey_gizzard',name:'美國火雞胗',cat:'肌肉內臟',unitLabel:'100g',unitG:100,price:25},
+  {id:'ox_tongue',name:'巴西牛舌',cat:'肌肉內臟',unitLabel:'100g',unitG:100,price:20},
+  {id:'beef_lung',name:'紐西蘭牛肺',cat:'肌肉內臟',unitLabel:'100g',unitG:100,price:20},
 
-  {id:'chicken_liver',name:'雞肝',cat:'肝',unitLabel:'100g',unitG:100,price:20},
-  {id:'beef_liver',name:'牛肝',cat:'肝',unitLabel:'100g',unitG:100,price:22},
-  {id:'pork_liver',name:'豬肝',cat:'肝',unitLabel:'100g',unitG:100,price:25},
-  {id:'duck_liver',name:'鴨肝',cat:'肝',unitLabel:'100g',unitG:100,price:30},
+  {id:'chicken_liver',name:'本地雞肝',cat:'肝',unitLabel:'100g',unitG:100,price:20},
+  {id:'beef_liver',name:'本地牛肝',cat:'肝',unitLabel:'100g',unitG:100,price:22},
+  {id:'pork_liver',name:'本地豬肝',cat:'肝',unitLabel:'100g',unitG:100,price:25},
+  {id:'duck_liver',name:'本地鴨肝',cat:'肝',unitLabel:'100g',unitG:100,price:30},
 
-  {id:'beef_kidney',name:'牛腎',cat:'第二內臟',unitLabel:'100g',unitG:100,price:20},
-  {id:'beef_spleen',name:'牛脾',cat:'第二內臟',unitLabel:'100g',unitG:100,price:20},
-  {id:'pork_spleen',name:'豬脾',cat:'第二內臟',unitLabel:'100g',unitG:100,price:20},
+  {id:'beef_kidney',name:'本地牛腎',cat:'第二內臟',unitLabel:'100g',unitG:100,price:20},
+  {id:'beef_spleen',name:'本地牛脾',cat:'第二內臟',unitLabel:'100g',unitG:100,price:20},
+  {id:'pork_spleen',name:'本地豬脾',cat:'第二內臟',unitLabel:'100g',unitG:100,price:20},
 
-  {id:'chicken_neck_cut',name:'粒粒雞頸',cat:'骨',unitLabel:'300g',unitG:300,price:38},
-  {id:'chicken_neck',name:'完整雞頸',cat:'骨',unitLabel:'300g',unitG:300,price:33}
+  {id:'chicken_neck_cut',name:'本地無激素粒粒雞頸',cat:'骨',unitLabel:'300g',unitG:300,price:38},
+  {id:'chicken_neck',name:'本地無激素完整雞頸',cat:'骨',unitLabel:'300g',unitG:300,price:33}
 ];
 
 const $=id=>document.getElementById(id);
@@ -1866,17 +1870,31 @@ function renderResult(){
   }
   $('results').innerHTML=html;
 }
+let pendingPriceChanges={};
 function renderPriceTables(){
   const cats=['高脂肉','低脂肉','肌肉內臟','肝','第二內臟','骨'];
   const dotClass = cat => cat==='高脂肉'?'dot-hi':cat==='低脂肉'?'dot-lo':(cat==='骨'?'dot-bone':'dot-org');
-  $('priceTables').innerHTML=cats.map(cat=>`<div class="price-head"><h3><span class="category-dot ${dotClass(cat)}"></span>${cat}</h3></div>
+  $('priceTables').innerHTML=cats.map(cat=>`<div class="price-head"><h3><span class="category-dot ${dotClass(cat)}"></span>${cat==='骨'?'生肉骨':cat}</h3></div>
   <div class="table-wrap"><table><thead><tr><th>食材</th><th>單位</th><th>價錢</th></tr></thead><tbody>
-  ${products.filter(p=>p.cat===cat).map(p=>`<tr><td>${p.name}</td><td>${p.unitLabel}</td><td><div class="price-input-wrap"><span class="price-prefix">$</span><input data-price="${p.id}" type="number" value="${p.price}" aria-label="${p.name} 價錢"></div></td></tr>`).join('')}
-  </tbody></table></div>`).join('');
-  document.querySelectorAll('[data-price]').forEach(el=>el.addEventListener('change',()=>{
-    const p=pById(el.dataset.price); p.price=Number(el.value); save();
-    populate();
+  ${products.filter(p=>p.cat===cat).map(p=>`<tr><td>${p.name}</td><td>${p.unitLabel}</td><td><div class="price-input-wrap"><span class="price-prefix">$</span><input data-price="${p.id}" type="number" min="0" step="0.01" value="${p.price}" aria-label="${p.name} 價錢"></div></td></tr>`).join('')}
+  </tbody></table></div>`).join('')+`
+  <div class="price-save-row">
+    <button type="button" class="btn price-save-btn" id="savePricesBtn" disabled>儲存價格</button>
+  </div>`;
+  document.querySelectorAll('[data-price]').forEach(el=>el.addEventListener('input',()=>{
+    pendingPriceChanges[el.dataset.price]=el.value;
+    $('savePricesBtn').disabled=false;
   }));
+  $('savePricesBtn').addEventListener('click',()=>{
+    Object.entries(pendingPriceChanges).forEach(([id,value])=>{
+      const p=pById(id);
+      if(p && value!=='' && Number.isFinite(Number(value))) p.price=Number(value);
+    });
+    pendingPriceChanges={};
+    save();
+    populate();
+    renderPriceTables();
+  });
 }
 
 function portionAge(){
@@ -2024,7 +2042,13 @@ function load(){
     }
   }
 
-  if(x?.products) products=x.products;
+  if(x?.products){
+    const savedById=new Map(x.products.map(p=>[p.id,p]));
+    products=products.map(p=>({...p,price:savedById.has(p.id)?savedById.get(p.id).price:p.price}));
+    // Prices explicitly updated in this revision take precedence over older saved values.
+    const revisedPrices={pork_shank:52,beef_knuckle_br:58,beef_knuckle_nz:70,pork_tenderloin:68,venison:105};
+    products.forEach(p=>{if(Object.prototype.hasOwnProperty.call(revisedPrices,p.id)) p.price=revisedPrices[p.id];});
+  }
   if(x){
     $('minOrder').value=x.minOrder ?? '';
     $('maxDaily').value=x.maxDaily ?? '';
