@@ -1,0 +1,3138 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>貓貓生肉計算機</title>
+
+
+
+<style>
+:root{
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --ink:#172033;
+  --muted:#778198;
+  --line:#e4e8f0;
+  --blue:#5267e8;
+  --blue-2:#eef0ff;
+  --blue-3:#f7f7ff;
+  --danger:#c65353;
+  --shadow:0 8px 28px rgba(31,42,78,.055);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+body{min-height:100vh}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang HK","Noto Sans TC",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:24px 16px 64px}
+
+/* Top */
+.hero{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:8px 2px 22px;
+  margin:0;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+}
+.cat{
+  flex:0 0 auto;
+  width:46px;height:46px;
+  border-radius:14px;
+  display:grid;place-items:center;
+  background:#fff;
+  border:1px solid var(--line);
+  font-size:24px;
+}
+.hero-copy{min-width:0}
+.eyebrow{
+  display:none;
+}
+h1{
+  margin:0 0 5px;
+  font-size:25px;
+  font-weight:750;
+  line-height:1.1;
+  letter-spacing:-.025em;
+}
+.sub{
+  color:var(--muted);
+  font-size:12.5px;
+  line-height:1.5;
+}
+
+/* Segmented tabs */
+.tabs{
+  display:flex;
+  gap:4px;
+  position:sticky;
+  top:0;
+  z-index:30;
+  padding:6px;
+  margin:0 0 14px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(14px);
+}
+.tab{
+  flex:1;
+  border:0;
+  background:transparent;
+  color:#6f7a8a;
+  padding:9px 12px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:700;
+}
+.tab.active{
+  color:#fff;
+  background:var(--blue);
+  box-shadow:none;
+}
+.panel{display:none}
+.panel.active{display:block}
+
+/* Sections */
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  margin:12px 0;
+  box-shadow:none;
+}
+.card h2{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin:0 0 13px;
+  font-size:15px;
+  font-weight:750;
+  letter-spacing:-.01em;
+}
+.step{
+  min-width:25px;height:25px;
+  display:inline-grid;place-items:center;
+  border-radius:8px;
+  background:var(--blue-2);
+  color:var(--blue);
+  font-size:10px;
+  font-weight:800;
+}
+.section-lead{
+  margin:-3px 0 14px;
+  color:var(--muted);
+  font-size:11.5px;
+  line-height:1.55;
+}
+
+/* Forms */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid>div,.grid3>div{min-width:0}
+.field{
+  min-width:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
+label{
+  display:block;
+  margin:0 0 6px;
+  color:#778293;
+  font-size:11px;
+  font-weight:700;
+}
+input,select{
+  width:100%;
+  min-width:0;
+  height:44px;
+  border:1px solid #dfe6ee;
+  border-radius:11px;
+  background:#fff;
+  color:var(--ink);
+  padding:0 12px;
+  font:inherit;
+  font-size:15px;
+  box-shadow:none;
+}
+input:focus,select:focus{
+  outline:0;
+  border-color:#8ec7ff;
+  box-shadow:0 0 0 3px rgba(10,132,255,.10);
+}
+select{
+  -webkit-appearance:none;
+  appearance:none;
+  background-image:
+    linear-gradient(45deg,transparent 50%,#8792a3 50%),
+    linear-gradient(135deg,#8792a3 50%,transparent 50%);
+  background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;
+  background-size:5px 5px,5px 5px;
+  background-repeat:no-repeat;
+  padding-right:34px;
+}
+
+
+/* Custom choice dropdowns — aligned with the date picker */
+.native-select-hidden{
+  position:absolute !important;
+  width:1px !important;
+  height:1px !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+  overflow:hidden !important;
+  clip:rect(0 0 0 0) !important;
+  white-space:nowrap !important;
+}
+.choice-wrap{
+  position:relative;
+  min-width:0;
+}
+.choice-control{
+  width:100%;
+  min-width:0;
+  height:44px;
+  border:1px solid #dfe6ee;
+  border-radius:11px;
+  background:#fff;
+  color:var(--ink);
+  padding:0 10px 0 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font:inherit;
+  font-size:15px;
+  text-align:left;
+  cursor:pointer;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.choice-control:hover{border-color:#c4caff;background:#fcfcff}
+.choice-control:focus{
+  outline:0;
+  border-color:#8ec7ff;
+  box-shadow:0 0 0 3px rgba(10,132,255,.10);
+}
+.choice-value{
+  min-width:0;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+.choice-icon{
+  flex:0 0 auto;
+  width:28px;
+  height:28px;
+  display:grid;
+  place-items:center;
+  border-radius:8px;
+  color:var(--blue);
+  background:var(--blue-2);
+  transition:transform .16s ease;
+}
+.choice-wrap.open .choice-icon{transform:rotate(180deg)}
+.choice-menu{
+  position:absolute;
+  z-index:70;
+  top:calc(100% + 8px);
+  left:0;
+  width:100%;
+  min-width:240px;
+  max-height:320px;
+  overflow:auto;
+  padding:8px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 18px 48px rgba(26,35,70,.17);
+  animation:calendarIn .16s ease-out;
+}
+.choice-menu[hidden]{display:none}
+.choice-option{
+  width:100%;
+  border:0;
+  border-radius:11px;
+  background:#fff;
+  color:var(--ink);
+  padding:10px 11px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+}
+.choice-option:hover{background:var(--blue-3)}
+.choice-option.selected{background:var(--blue-2);color:var(--blue)}
+.choice-option-copy{min-width:0;display:block}
+.choice-option-main{display:block;font-size:13px;font-weight:750;line-height:1.25}
+.choice-option-meta{display:block;margin-top:3px;color:var(--muted);font-size:10.5px;line-height:1.3}
+.choice-option.selected .choice-option-meta{color:#7180c8}
+.choice-check{flex:0 0 auto;color:var(--blue);font-size:14px;font-weight:800}
+
+/* Stable custom date field for iPhone / Safari */
+.date-wrap{min-width:0;position:relative}
+.date-wrap::before{content:none !important}
+.date-control{
+  width:100%;
+  min-width:0;
+  height:44px;
+  border:1px solid #dfe6ee;
+  border-radius:11px;
+  background:#fff;
+  color:var(--ink);
+  padding:0 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  font:inherit;
+  font-size:15px;
+  text-align:left;
+  cursor:pointer;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.date-control:hover{border-color:#c4caff;background:#fcfcff}
+.date-control:focus{
+  outline:0;
+  border-color:#8ec7ff;
+  box-shadow:0 0 0 3px rgba(10,132,255,.10);
+}
+.date-control #startDateDisplay{
+  display:block;
+  min-width:0;
+  line-height:1;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.date-icon{
+  flex:0 0 auto;
+  width:28px;
+  height:28px;
+  display:grid;
+  place-items:center;
+  border-radius:8px;
+  color:var(--blue);
+  background:var(--blue-2);
+}
+.date-native-hidden{
+  position:absolute !important;
+  width:1px !important;
+  height:1px !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+  left:0 !important;
+  bottom:0 !important;
+  border:0 !important;
+  padding:0 !important;
+}
+
+.calendar-popup{
+  position:absolute;
+  z-index:60;
+  top:calc(100% + 8px);
+  left:0;
+  width:min(320px, calc(100vw - 48px));
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 18px 48px rgba(26,35,70,.17);
+  animation:calendarIn .16s ease-out;
+}
+.calendar-popup[hidden]{display:none}
+@keyframes calendarIn{from{opacity:0;transform:translateY(-5px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.calendar-head strong{font-size:14px;font-weight:750}
+.cal-nav{width:32px;height:32px;border:0;border-radius:10px;background:#f3f4ff;color:var(--blue);font-size:23px;line-height:1;cursor:pointer}
+.calendar-weekdays,.calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.calendar-weekdays{margin-bottom:5px;color:var(--muted);font-size:11px;font-weight:700}
+.calendar-weekdays span{padding:5px 0}
+.cal-day{aspect-ratio:1;border:0;border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
+.cal-day:hover{background:var(--blue-2);color:var(--blue)}
+.cal-day.muted{color:#b9c0ce}
+.cal-day.selected{background:var(--blue);color:#fff;font-weight:750;box-shadow:0 3px 8px rgba(82,103,232,.22)}
+.cal-day.today:not(.selected){box-shadow:inset 0 0 0 1px #aab3ff;color:var(--blue);font-weight:750}
+.calendar-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.cal-today,.cal-close{border:0;border-radius:9px;padding:8px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.cal-today{background:#f3f4ff;color:var(--blue)}
+.cal-close{background:var(--blue);color:white}
+.note{
+  color:var(--muted);
+  font-size:11.5px;
+  line-height:1.6;
+}
+.mini-note{
+  display:block;
+  margin-top:10px;
+  padding:9px 10px;
+  border-radius:10px;
+  background:var(--blue-3);
+  border:1px solid #e6f0fb;
+  color:#6f7d90;
+  font-size:11px;
+}
+
+/* Actions */
+.btn{
+  width:100%;
+  border:0;
+  border-radius:12px;
+  padding:14px 16px;
+  background:#5267e8;
+  color:#FFFFFF;
+  font-size:15px;
+  font-weight:750;
+  box-shadow:none;
+}
+.btn:active{opacity:.88}
+.btn.secondary{
+  background:#fff;
+  color:var(--blue);
+  border:1px solid #cfe5fb;
+  box-shadow:none;
+}
+
+/* Results */
+.result-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.best{
+  border-color:#cfe5fb;
+}
+.kpis{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+.kpi{
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#fff;
+}
+.kpi span{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:700;
+}
+.kpi b{
+  display:block;
+  margin-top:4px;
+  font-size:18px;
+  line-height:1.15;
+  letter-spacing:-.02em;
+}
+.good{color:var(--blue)}
+.bad{color:var(--danger)}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  padding:5px 8px;
+  border-radius:999px;
+  background:var(--blue-2);
+  color:var(--blue);
+  font-size:10px;
+  font-weight:750;
+}
+
+/* Tables */
+.table-wrap{
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#fff;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:12.5px;
+}
+th,td{
+  text-align:left;
+  padding:10px 9px;
+  border-bottom:1px solid #eef2f6;
+  vertical-align:top;
+}
+tr:last-child td{border-bottom:0}
+th{
+  background:#fafcff;
+  color:#8490a1;
+  font-size:10px;
+  font-weight:750;
+}
+hr{
+  border:0;
+  border-top:1px solid var(--line);
+  margin:15px 0;
+}
+
+/* Price list */
+#priceTables table{
+  table-layout:fixed;
+  width:100%;
+}
+#priceTables th,
+#priceTables td{
+  vertical-align:middle;
+}
+#priceTables th:nth-child(1),
+#priceTables td:nth-child(1){width:46%;}
+#priceTables th:nth-child(2),
+#priceTables td:nth-child(2){width:34%;}
+#priceTables th:nth-child(3),
+#priceTables td:nth-child(3){width:20%;}
+#priceTables td input[data-price]{
+  display:block;
+  width:100% !important;
+  max-width:90px;
+  min-width:0;
+  vertical-align:middle;
+}
+.price-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:17px 0 7px;
+}
+.price-head h3{margin:0;font-size:13px}
+.category-dot{
+  width:7px;height:7px;
+  border-radius:50%;
+  display:inline-block;
+  margin-right:7px;
+  background:var(--blue);
+}
+
+.footer{
+  margin-top:18px;
+  padding:0 2px;
+  color:#98a2b1;
+  font-size:10px;
+  line-height:1.65;
+}
+
+/* Desktop: primary action stays in normal document flow at the page bottom (not fixed) */
+.fixed-action-dock{
+  position:static;z-index:auto;left:auto;bottom:auto;transform:none;
+  width:100%;margin:18px 0 0;padding:0;
+  background:transparent;backdrop-filter:none;border:0;
+}
+.fixed-action-dock:empty{display:none}
+.fixed-action-dock .btn{width:100%;min-height:52px;border-radius:12px;font-size:15.5px}
+.fixed-action-dock .btn[hidden]{display:none !important}
+/* Mobile: primary action stays fixed at the bottom */
+@media(max-width:700px){
+  body{padding-bottom:108px}
+  .fixed-action-dock{
+    position:fixed;z-index:80;left:50%;bottom:0;transform:translateX(-50%);
+    width:100%;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.96);backdrop-filter:blur(16px);
+    border-top:1px solid rgba(220,224,233,.8);
+  }
+}
+
+/* Mobile */
+@media(max-width:700px){
+  .wrap{padding:16px 12px 48px}
+  .hero{align-items:flex-start;padding-bottom:14px}
+  .cat{width:42px;height:42px;border-radius:13px;font-size:22px}
+  h1{font-size:22px}
+  .sub{font-size:12px}
+  .tabs{
+    margin:0 0 12px;
+    overflow:visible;
+    white-space:normal;
+    padding:5px;
+  }
+  .tab{padding:9px 8px;font-size:12px}
+  .grid,.grid3{grid-template-columns:minmax(0,1fr)}
+  .card{padding:16px;border-radius:17px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .date-control,.choice-control{min-height:48px}
+  .choice-menu{min-width:100%}
+}
+
+
+.price-save-row{display:flex;margin-top:16px}
+.price-save-btn{width:100%;min-width:0;padding:14px 16px}
+.price-list-toolbar{display:flex;align-items:center;justify-content:flex-start;gap:12px;margin-bottom:14px}
+.price-list-note{font-size:12px;color:var(--muted);margin-right:auto}
+.add-ingredient-main{
+  width:auto;min-height:42px;white-space:nowrap;padding:9px 14px;
+  border:0;border-radius:13px;background:#eef0ff;color:#5267e8;
+  font-size:14px;font-weight:750;box-shadow:0 3px 10px rgba(82,103,232,.08);
+}
+.add-ingredient-main:active{background:#e4e8ff;opacity:1}
+#prices .result-title{margin-bottom:14px}
+#prices .result-title h2{margin:0;font-size:18px}
+.price-category-block{margin-top:18px}
+.price-category-block:first-of-type{margin-top:0}
+.price-category-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.price-category-title h3{margin:0;font-size:13px}
+.ingredient-list{display:flex;flex-direction:column;gap:0;padding:0 14px;background:#f4f5fb;border-radius:16px}
+.ingredient-list-head,.ingredient-row{display:grid;grid-template-columns:minmax(0,1fr) 78px 92px 28px;align-items:center;column-gap:8px}
+.ingredient-list-head{grid-template-columns:18px minmax(0,1fr) 78px 92px 24px;min-height:48px;color:var(--muted);font-size:12px;border-bottom:1px solid var(--line)}
+.ingredient-row{position:relative;min-height:72px;padding:10px 0;background:transparent;border-bottom:1px solid var(--line)}
+.ingredient-swipe-wrap:last-child .ingredient-row{border-bottom:0}
+.ingredient-row-name{min-width:0;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.ingredient-row-unit{color:var(--ink);font-size:12px;white-space:nowrap}
+.ingredient-row-price{display:flex;align-items:center;gap:2px;min-width:0;font-size:13px;font-weight:700;background:#eef0f7;border-radius:10px;padding:3px 5px}
+.ingredient-row-price input{width:100%;min-width:0;padding:5px 0;text-align:right;font-size:13px;font-weight:700;background:transparent;border:0;outline:0}
+.ingredient-row-price input::-webkit-inner-spin-button{opacity:1}
+.drag-handle{width:18px;height:30px;flex:none;display:grid;grid-template-columns:repeat(2,4px);grid-template-rows:repeat(3,4px);align-content:center;justify-content:center;gap:3px;border:0;border-radius:0;background:transparent;padding:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.drag-handle span{width:4px;height:4px;border-radius:50%;background:#b8bdc5}.drag-handle.dragging{opacity:.45;cursor:grabbing}
+.ingredient-row{grid-template-columns:18px minmax(0,1fr) 78px 92px 24px}
+.ingredient-delete-icon{width:24px;height:30px;display:grid;place-items:center;border:0;background:transparent;color:#b7bbc2;padding:2px;cursor:pointer}
+.ingredient-delete-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ingredient-swipe-wrap.is-dragging{opacity:.45}
+.ingredient-swipe-wrap.drop-target .ingredient-row{outline:2px solid var(--blue)}
+.ingredient-modal-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(19,25,43,.38);display:flex;align-items:center;justify-content:center;padding:20px}
+.ingredient-modal-backdrop[hidden]{display:none}
+.ingredient-modal{width:min(460px,100%);max-height:min(90vh,760px);overflow:auto;background:#fff;color:#182033;border-radius:20px;padding:22px;box-shadow:0 24px 70px rgba(20,30,60,.22)}
+.ingredient-modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.ingredient-modal-header h3{margin:0;font-size:18px}
+.ingredient-modal-close{border:0;background:#f2f4f8;border-radius:50%;width:32px;height:32px;font-size:22px;line-height:1;color:#687386}
+.ingredient-form{display:grid;gap:13px}
+.ingredient-form label{display:grid;gap:7px;font-size:12px;color:#7b8597}
+.ingredient-form label[hidden]{display:none}
+.ingredient-form input,.ingredient-form select{width:100%;min-height:46px;padding:11px 12px;border:1px solid transparent;border-radius:12px;background:#f5f7fb;color:#182033;font:inherit;font-size:14px}
+.ingredient-custom-unit{display:grid;gap:12px}
+.ingredient-custom-unit[hidden]{display:none}
+.ingredient-modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.ingredient-modal-actions .btn{min-width:104px;padding:12px 18px}
+.btn-secondary{background:#f0f2f7!important;color:#4b5567!important}
+.copy-order-action{display:flex;flex-direction:column;align-items:flex-end;gap:7px;margin-top:14px}
+.copy-order-action .btn{width:auto;min-width:160px;padding:11px 16px;font-size:13px}
+.copy-order-status{min-height:16px;color:var(--muted);font-size:12px;text-align:right}
+body.modal-open{overflow:hidden}
+@media(max-width:640px){
+ .price-list-toolbar{align-items:flex-start;flex-direction:column-reverse}
+ .add-ingredient-main{width:auto}
+ .ingredient-modal-backdrop{align-items:flex-end;padding:0;background:rgba(19,25,43,.38)}
+ .ingredient-modal{width:100%;max-height:88vh;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));animation:sheet-in .22s ease-out}
+ .ingredient-modal-actions{display:grid;grid-template-columns:1fr 1fr}
+ .ingredient-row{gap:7px;padding:8px}
+ .ingredient-row-unit{width:58px}
+ .ingredient-row-price{width:76px}
+}
+/* Shared dropdown styling inside the scrollable ingredient dialog. */
+.ingredient-modal .choice-menu{position:fixed;z-index:1100}
+@media(max-width:640px){
+  /* Override the generic mobile min-width so the fixed menu cannot exceed the viewport. */
+  .ingredient-modal .choice-menu{
+    min-width:0;
+    max-width:calc(100vw - 24px);
+  }
+}
+@keyframes sheet-in{from{transform:translateY(30px);opacity:.7}to{transform:translateY(0);opacity:1}}
+/* ===== v11 visual refinement: softer hierarchy, fewer nested outlines ===== */
+:root{
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --ink:#182033;
+  --muted:#7a8497;
+  --line:#e9edf4;
+  --blue:#5267e8;
+  --blue-2:#eef1ff;
+  --blue-3:#f6f7ff;
+  --field:#f5f7fb;
+  --field-hover:#f0f3f9;
+  --shadow:0 10px 30px rgba(36,47,82,.055);
+}
+
+body{background:var(--bg)}
+
+/* Cards are the main visual container, so remove the box-inside-box feeling */
+.card{
+  border:0;
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  padding:20px;
+}
+.card h2{margin-bottom:14px}
+.step{
+  border-radius:9px;
+  background:var(--blue-2);
+}
+
+/* Tabs: one soft surface instead of a framed control */
+.tabs{
+  border:0;
+  background:rgba(255,255,255,.94);
+  box-shadow:0 4px 16px rgba(36,47,82,.05);
+}
+.tab.active{
+  box-shadow:0 3px 10px rgba(74,92,190,.16);
+}
+
+/* Inputs: filled surfaces, not little outlined boxes */
+input,select,
+.choice-control,
+.date-control{
+  border:1px solid transparent;
+  background:var(--field);
+  border-radius:12px;
+  box-shadow:none;
+}
+input:hover,select:hover,
+.choice-control:hover,
+.date-control:hover{
+  border-color:transparent;
+  background:var(--field-hover);
+}
+input:focus,select:focus,
+.choice-control:focus,
+.date-control:focus{
+  outline:0;
+  border-color:rgba(90,111,232,.28);
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(90,111,232,.10);
+}
+
+/* Choice/date icons feel integrated with the filled field */
+.choice-icon,.date-icon{
+  background:#e9edff;
+  border-radius:9px;
+}
+
+/* Dropdown/calendar cards use the same white surface system */
+.choice-menu,.calendar-popup{
+  border:0;
+  border-radius:18px;
+  box-shadow:0 18px 50px rgba(27,39,76,.14), 0 2px 8px rgba(27,39,76,.05);
+}
+.choice-option{
+  border-radius:10px;
+  background:transparent;
+}
+.choice-option:hover{background:#f5f7ff}
+.choice-option.selected{background:var(--blue-2)}
+.calendar-foot{border-top:0;padding-top:8px}
+
+/* Inventory/settings fields use spacing rather than mini containers */
+.field{background:transparent}
+label{
+  color:#7b8597;
+  margin-bottom:7px;
+}
+
+/* Notes: soft fill only, no outline */
+.mini-note{
+  border:0;
+  background:#f5f7ff;
+  padding:10px 12px;
+  border-radius:12px;
+}
+
+/* KPI blocks: soft tiles instead of outlined tiles */
+.kpi{
+  border:0;
+  background:#f7f8fc;
+  border-radius:14px;
+  padding:13px;
+}
+.best .kpi:first-child{background:#f3f5ff}
+
+/* Tables: remove the large outer frame; rows carry the structure */
+.table-wrap{
+  border:0;
+  border-radius:0;
+  background:transparent;
+  overflow-x:auto;
+}
+th{
+  background:transparent;
+  color:#8b94a4;
+  padding-top:8px;
+  padding-bottom:8px;
+}
+th,td{border-bottom:1px solid #edf0f5}
+tr:last-child td{border-bottom:0}
+
+/* Price list becomes a clean list rather than framed tables inside a card */
+#priceTables .table-wrap{
+  background:#fafbfe;
+  border-radius:14px;
+  padding:0 10px;
+}
+#priceTables table{background:transparent}
+#priceTables th{
+  padding-top:10px;
+  padding-bottom:7px;
+}
+#priceTables td{
+  padding-top:11px;
+  padding-bottom:11px;
+}
+#priceTables td input[data-price]{
+  height:36px;
+  max-width:88px;
+  background:#eef1f7;
+  border:1px solid transparent;
+  border-radius:10px;
+  padding:0 10px !important;
+  text-align:right;
+  font-weight:700;
+}
+#priceTables td input[data-price]:hover{background:#e9edf5}
+#priceTables td input[data-price]:focus{
+  background:#fff;
+  border-color:rgba(90,111,232,.28);
+  box-shadow:0 0 0 3px rgba(90,111,232,.10);
+}
+.price-head{
+  margin:20px 2px 8px;
+}
+.price-head:first-child{margin-top:16px}
+.price-head h3{
+  font-size:13px;
+  letter-spacing:-.01em;
+}
+.category-dot{
+  width:6px;
+  height:6px;
+  box-shadow:0 0 0 4px var(--blue-2);
+}
+
+/* Dividers are quieter */
+hr{
+  border-top-color:#eef1f5;
+  margin:18px 0;
+}
+
+/* Secondary action is a filled ghost button, not another outline */
+.btn.secondary{
+  background:#f1f4ff;
+  color:var(--blue);
+  border:0;
+}
+.btn.secondary:hover{background:#e9edff}
+
+/* Typography pass — clearer hierarchy, lighter overall feel */
+body{font-size:15px;line-height:1.45;font-weight:400;letter-spacing:-.006em}
+h1{font-size:27px;font-weight:700;line-height:1.12;letter-spacing:-.035em}
+.sub{font-size:13px;font-weight:400;line-height:1.5}
+.tab{font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.card h2{font-size:16px;font-weight:700;letter-spacing:-.018em;line-height:1.25}
+.step{font-size:10.5px;font-weight:700}
+.section-lead,.note{font-size:12.5px;font-weight:400;line-height:1.55}
+label{font-size:12px;font-weight:600;letter-spacing:0;color:#737e91}
+input,select,.choice-control,.date-control{font-size:15px;font-weight:500;letter-spacing:-.008em}
+.choice-option-main{font-size:13.5px;font-weight:600}
+.choice-option-meta{font-size:11px;font-weight:400}
+.mini-note{font-size:12px;font-weight:500;line-height:1.5}
+.btn{font-size:14.5px;font-weight:650;letter-spacing:-.01em}
+table{font-size:13px}
+th{font-size:10.5px;font-weight:650;letter-spacing:.01em}
+td{font-weight:450}
+.price-head h3{font-size:13.5px;font-weight:650}
+.kpi span{font-size:10.5px;font-weight:600}
+.kpi b{font-size:19px;font-weight:700}
+.pill{font-size:10.5px;font-weight:650}
+.footer{font-size:10.5px;font-weight:400}
+
+/* Compact units sit inside filled inputs instead of repeating in labels */
+.field,.grid>div,.grid3>div{position:relative}
+.unit-suffix{
+  position:absolute;right:12px;bottom:13px;z-index:2;
+  color:#929bad;font-size:11px;font-weight:600;pointer-events:none;
+}
+.field:has(.unit-suffix) input,.grid>div:has(.unit-suffix) input,.grid3>div:has(.unit-suffix) input{padding-right:48px}
+.settings-note{margin-top:14px}
+
+@media(max-width:700px){
+  h1{font-size:24px}
+  .sub{font-size:12.5px}
+  .tab{font-size:12.5px;font-weight:600}
+  .card{padding:17px;border-radius:18px}
+  .card h2{font-size:15.5px}
+  label{font-size:11.5px}
+  input,select,.choice-control,.date-control{font-size:15px}
+  #priceTables .table-wrap{padding:0 8px}
+}
+
+
+/* v15: price field uses a compact currency prefix and regular typography */
+#priceTables .price-input-wrap{
+  display:inline-flex;
+  align-items:center;
+  width:88px;
+  height:36px;
+  padding:0 10px;
+  border:1px solid transparent;
+  border-radius:10px;
+  background:#eef1f7;
+  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+#priceTables .price-input-wrap:hover{background:#e9edf5}
+#priceTables .price-input-wrap:focus-within{
+  background:#fff;
+  border-color:rgba(90,111,232,.28);
+  box-shadow:0 0 0 3px rgba(90,111,232,.10);
+}
+#priceTables .price-prefix{
+  flex:0 0 auto;
+  margin-right:2px;
+  color:var(--ink);
+  font:inherit;
+  font-size:13px;
+  font-weight:400;
+  line-height:1;
+}
+#priceTables td input[data-price]{
+  flex:1 1 auto;
+  width:0 !important;
+  min-width:0;
+  max-width:none;
+  height:34px;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:var(--ink);
+  font:inherit;
+  font-size:13px;
+  font-weight:400;
+  text-align:left;
+}
+#priceTables td input[data-price]:focus{outline:0}
+
+/* v17: keep Price List inside the same content width, with no horizontal scroll */
+#prices .card{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+}
+#priceTables,
+#priceTables .table-wrap,
+#priceTables table{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+}
+#priceTables .table-wrap{
+  overflow-x:visible;
+}
+#priceTables table{
+  table-layout:fixed;
+}
+#priceTables th,
+#priceTables td{
+  min-width:0;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+#priceTables th:nth-child(1),
+#priceTables td:nth-child(1){width:44%;}
+#priceTables th:nth-child(2),
+#priceTables td:nth-child(2){width:32%;}
+#priceTables th:nth-child(3),
+#priceTables td:nth-child(3){width:24%;}
+#priceTables .price-input-wrap{
+  width:100%;
+  max-width:88px;
+  min-width:0;
+}
+
+@media(max-width:700px){
+  #priceTables .table-wrap{padding:0 6px;}
+  #priceTables th,
+  #priceTables td{padding-left:7px;padding-right:7px;}
+  #priceTables th:nth-child(1),
+  #priceTables td:nth-child(1){width:40%;}
+  #priceTables th:nth-child(2),
+  #priceTables td:nth-child(2){width:31%;}
+  #priceTables th:nth-child(3),
+  #priceTables td:nth-child(3){width:29%;}
+  #priceTables .price-input-wrap{max-width:76px;padding-left:8px;padding-right:8px;}
+}
+
+/* Portion recommendation */
+.split-inputs{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+.unit-field{position:relative;min-width:0}
+.portion-hero{
+  padding:18px;
+  border-radius:16px;
+  background:linear-gradient(180deg,#f7f8ff 0%,#f3f5ff 100%);
+}
+.portion-hero .portion-label{
+  color:var(--muted);
+  font-size:12px;
+  font-weight:500;
+  margin-bottom:5px;
+}
+.portion-hero .portion-value{
+  display:flex;
+  align-items:baseline;
+  gap:5px;
+  font-size:32px;
+  line-height:1.05;
+  letter-spacing:-.035em;
+  font-weight:700;
+}
+.portion-hero .portion-value small{
+  font-size:14px;
+  font-weight:500;
+  color:var(--muted);
+  letter-spacing:0;
+}
+.portion-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:12px;
+}
+.portion-chip{
+  display:inline-flex;
+  align-items:center;
+  min-height:28px;
+  padding:5px 9px;
+  border-radius:999px;
+  background:#fff;
+  color:#667188;
+  font-size:11px;
+  font-weight:500;
+}
+.portion-breakdown{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:8px;
+  margin-top:14px;
+}
+.portion-item{
+  min-width:0;
+  padding:12px 10px;
+  border-radius:13px;
+  background:#f6f7fb;
+}
+.portion-item span{
+  display:block;
+  color:var(--muted);
+  font-size:10.5px;
+  font-weight:500;
+  margin-bottom:4px;
+}
+.portion-item b{
+  display:block;
+  font-size:15px;
+  font-weight:600;
+  line-height:1.2;
+}
+.portion-rule{
+  margin-top:12px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.55;
+}
+@media(max-width:700px){
+  .portion-breakdown{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .portion-breakdown .portion-item:last-child{grid-column:span 2}
+}
+
+/* Second-level tabs inside 餵食設定 */
+.subtabs{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:4px;
+  margin:0 0 12px;
+  border-radius:12px;
+  background:#eef1f6;
+}
+.subtab{
+  min-width:104px;
+  border:0;
+  border-radius:9px;
+  padding:8px 16px;
+  background:transparent;
+  color:#7a8495;
+  font:inherit;
+  font-size:12.5px;
+  font-weight:550;
+  cursor:pointer;
+  transition:background .16s ease,color .16s ease,box-shadow .16s ease;
+}
+.subtab:hover{color:#56647a}
+.subtab.active{
+  background:#fff;
+  color:var(--ink);
+  font-weight:650;
+  box-shadow:0 1px 5px rgba(28,39,70,.08);
+}
+.subpanel{display:none}
+.subpanel.active{display:block}
+
+@media(max-width:700px){
+  .subtabs{display:flex;width:100%}
+  .subtab{flex:1;min-width:0}
+}
+
+/* UX fix: prevent mobile browser auto-zoom when editable fields receive focus. */
+@media(max-width:700px){
+  input, select, textarea{font-size:16px !important;}
+}
+
+/* v22 order settings */
+.label-with-tip{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-bottom:7px;
+}
+.label-with-tip label{margin:0}
+.info-tip{
+  position:relative;
+  flex:0 0 auto;
+  width:18px;
+  height:18px;
+  display:inline-grid;
+  place-items:center;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:#e9edff;
+  color:var(--blue);
+  font:inherit;
+  font-size:10px;
+  font-weight:700;
+  line-height:1;
+  cursor:help;
+}
+.tooltip-bubble{
+  position:absolute;
+  z-index:90;
+  left:50%;
+  bottom:calc(100% + 8px);
+  width:min(270px,calc(100vw - 48px));
+  padding:9px 10px;
+  border-radius:11px;
+  background:#20283a;
+  color:#fff;
+  font-size:11px;
+  font-weight:400;
+  line-height:1.45;
+  text-align:left;
+  box-shadow:0 10px 28px rgba(24,32,51,.18);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translate(-50%,4px);
+  transition:opacity .14s ease,transform .14s ease,visibility .14s ease;
+}
+.info-tip:hover .tooltip-bubble,
+.info-tip:focus .tooltip-bubble,
+.info-tip:focus-visible .tooltip-bubble{
+  opacity:1;
+  visibility:visible;
+  transform:translate(-50%,0);
+}
+.info-tip:focus{outline:0;box-shadow:0 0 0 3px rgba(90,111,232,.12)}
+
+.limit-control{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:8px;
+  align-items:center;
+}
+.limit-input{position:relative;min-width:0}
+.limit-input input{padding-left:28px}
+.limit-currency{
+  position:absolute;
+  left:12px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#8d96a8;
+  font-size:12px;
+  font-weight:500;
+  pointer-events:none;
+}
+.unlimited-toggle{
+  height:44px;
+  min-width:60px;
+  padding:0 14px;
+  border:0;
+  border-radius:12px;
+  background:var(--field);
+  color:#788397;
+  font:inherit;
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .16s ease,color .16s ease,box-shadow .16s ease;
+}
+.unlimited-toggle:hover{background:var(--field-hover)}
+.unlimited-toggle.active,
+.unlimited-toggle[aria-pressed="true"]{
+  background:var(--blue-2);
+  color:var(--blue);
+}
+.limit-control.is-unlimited .limit-input{opacity:.45}
+.limit-control.is-unlimited .limit-input input{cursor:not-allowed}
+@media(max-width:700px){
+  .tooltip-bubble{left:0;transform:translate(0,4px)}
+  .info-tip:hover .tooltip-bubble,
+  .info-tip:focus .tooltip-bubble,
+  .info-tip:focus-visible .tooltip-bubble{transform:translate(0,0)}
+}
+
+/* v23: keep 餵食設定 fixed inside the viewport */
+#settings{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow-x:clip;
+}
+#settings .card,
+#settings .grid,
+#settings .grid3,
+#settings .field,
+#settings .grid > div,
+#settings .grid3 > div{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+}
+#settings input,
+#settings select,
+#settings .choice-control,
+#settings .limit-control{
+  max-width:100%;
+  min-width:0;
+}
+
+/* Tooltip is anchored to the label row so it never widens the page */
+#settings .label-with-tip{
+  position:relative;
+}
+@media(max-width:700px){
+  #settings .info-tip{
+    position:static;
+  }
+  #settings .tooltip-bubble{
+    left:0;
+    right:auto;
+    bottom:calc(100% + 7px);
+    width:min(270px,100%);
+    max-width:100%;
+    transform:translateY(4px);
+  }
+  #settings .info-tip:hover .tooltip-bubble,
+  #settings .info-tip:focus .tooltip-bubble,
+  #settings .info-tip:focus-visible .tooltip-bubble{
+    transform:translateY(0);
+  }
+}
+
+/* v25 first-use empty state */
+input::placeholder{
+  color:#aab2c0;
+  font-weight:400;
+  opacity:1;
+}
+
+/* v26 action button states: active fill #5267e8, text #FFFFFF; disabled fill grey, text #a1a9b7 */
+.btn,
+.btn.secondary{
+  transition:background .16s ease,color .16s ease,opacity .16s ease,box-shadow .16s ease;
+}
+#saveBtn:not(:disabled),
+#calcBtn:not(:disabled),
+#portionCalcBtn:not(:disabled),
+#savePricesBtn:not(:disabled){
+  background:#5267e8 !important;
+  color:#FFFFFF !important;
+  border-color:transparent !important;
+}
+.btn:disabled,
+.btn.secondary:disabled,
+#saveBtn:disabled,
+#calcBtn:disabled,
+#portionCalcBtn:disabled,
+#savePricesBtn:disabled{
+  background:#e7eaf0 !important;
+  color:#a1a9b7 !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+  cursor:not-allowed;
+  opacity:1;
+}
+.btn:not(:disabled){cursor:pointer}
+
+/* v27 subtle clear action */
+.section-head-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:0 0 13px;
+}
+.section-head-row h2{
+  margin:0;
+}
+.clear-mini{
+  flex:0 0 auto;
+  border:0;
+  background:transparent;
+  color:#98a1b0;
+  padding:4px 2px;
+  font:inherit;
+  font-size:11.5px;
+  font-weight:500;
+  cursor:pointer;
+  border-radius:7px;
+  transition:color .15s ease,background .15s ease;
+}
+.clear-mini:hover{
+  color:#6f7888;
+  background:#f3f5f8;
+}
+.clear-mini:focus{
+  outline:0;
+  box-shadow:0 0 0 3px rgba(82,103,232,.10);
+}
+
+
+/* v37 refinements: compact drag handle and consistent select arrows */
+.drag-handle{
+  width:16px;
+  height:16px;
+  min-width:16px;
+  min-height:16px;
+  grid-template-columns:repeat(2,3px);
+  grid-template-rows:repeat(3,3px);
+  gap:2px;
+  align-content:center;
+  justify-content:center;
+}
+.drag-handle span{
+  width:3px;
+  height:3px;
+}
+.ingredient-form select{
+  -webkit-appearance:none;
+  appearance:none;
+  padding:0 34px 0 12px;
+  height:44px;
+  min-height:44px;
+  border:1px solid #dfe6ee;
+  border-radius:11px;
+  background-color:#fff;
+  background-image:
+    linear-gradient(45deg,transparent 50%,#8792a3 50%),
+    linear-gradient(135deg,#8792a3 50%,transparent 50%);
+  background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;
+  background-size:5px 5px,5px 5px;
+  background-repeat:no-repeat;
+  color:var(--ink,#182033);
+  font:inherit;
+  font-size:15px;
+  box-shadow:none;
+}
+
+
+/* Smooth, tactile drag-and-drop feedback */
+.ingredient-row{
+  will-change:transform;
+  transition:background-color .16s ease, box-shadow .16s ease, transform .19s cubic-bezier(.2,.75,.25,1);
+}
+.drag-handle{
+  cursor:grab;
+  transition:transform .16s ease, opacity .16s ease;
+}
+.drag-handle:active{cursor:grabbing}
+.drag-handle.dragging{opacity:.65;transform:scale(1.08)}
+.ingredient-drag-source .ingredient-row{
+  opacity:.28;
+  background:var(--blue-2,#eef1ff);
+  border:1px dashed var(--blue,#5a6fe8);
+  border-radius:10px;
+}
+.ingredient-drag-ghost{
+  position:fixed!important;
+  z-index:2000!important;
+  pointer-events:none!important;
+  opacity:.96!important;
+  background:var(--card,#fff)!important;
+  border:1px solid rgba(90,111,232,.38)!important;
+  border-radius:12px!important;
+  box-shadow:0 14px 32px rgba(30,42,75,.2)!important;
+  transform-origin:center center;
+  transition:box-shadow .16s ease;
+}
+.ingredient-drag-ghost .drag-handle{opacity:1}
+body.ingredient-reordering,body.ingredient-reordering *{cursor:grabbing!important}
+
+
+/* v39 full-app typography alignment (desktop & mobile) */
+/* 1. Desktop unified typography scale */
+input, select, .choice-control, .date-control, .ingredient-form select,
+.ingredient-row-name, .ingredient-row-unit, .ingredient-row-price, .ingredient-row-price input {
+  font-size: 14px !important;
+}
+.choice-option-main {
+  font-size: 14px !important;
+}
+.choice-option-meta {
+  font-size: 12px !important;
+}
+label, .section-lead, .note, .mini-note, .price-list-note, .portion-rule {
+  font-size: 12px !important;
+}
+table {
+  font-size: 13px !important;
+}
+th, .ingredient-list-head {
+  font-size: 12px !important;
+}
+.portion-item span, .kpi span {
+  font-size: 12px !important;
+}
+.portion-item b {
+  font-size: 15px !important;
+}
+.unit-suffix {
+  font-size: 11.5px !important;
+}
+
+/* Price list input box 8px inner padding on left '$' and right number */
+.ingredient-row-price {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  background: #eef0f7;
+  border-radius: 10px;
+  padding: 3px 8px !important;
+}
+.ingredient-row-price span {
+  flex: 0 0 auto;
+  padding-left: 8px;
+  line-height: 1;
+}
+.ingredient-row-price input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  padding: 5px 8px 5px 0 !important;
+  text-align: right;
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+/* 2. Mobile & tablet (<=700px): raise small text to >=12px and align form/table typography to 13.5px */
+@media (max-width: 700px) {
+  h1 {
+    font-size: 22px !important;
+  }
+  .sub {
+    font-size: 12.5px !important;
+  }
+  .tab {
+    font-size: 13px !important;
+  }
+  .subtab {
+    font-size: 12.5px !important;
+  }
+  .card h2, #prices .result-title h2 {
+    font-size: 16px !important;
+  }
+  .price-category-title h3, .price-head h3 {
+    font-size: 13.5px !important;
+  }
+
+  /* Inputs, dropdowns, and price list rows aligned at 13.5px for easy reading & tapping */
+  input, select, .choice-control, .date-control, .ingredient-form select,
+  .ingredient-row-name, .ingredient-row-price, .ingredient-row-price input,
+  .choice-option-main {
+    font-size: 13.5px !important;
+  }
+  .ingredient-row-unit {
+    font-size: 12.5px !important;
+    width: auto !important;
+    min-width: 58px;
+  }
+  .ingredient-row-price {
+    padding: 3px 8px !important;
+    width: auto !important;
+    min-width: 82px;
+  }
+  .ingredient-row-price span {
+    padding-left: 8px;
+  }
+  .ingredient-row-price input {
+    padding: 5px 8px 5px 0 !important;
+  }
+
+  /* Lift all micro-labels, notes, table headers, and chips to a clean 12px floor */
+  label, .section-lead, .note, .mini-note, .price-list-note, .portion-rule,
+  th, .ingredient-list-head, .choice-option-meta, .portion-chip, .pill,
+  .kpi span, .portion-item span, .clear-mini, .unlimited-toggle {
+    font-size: 12px !important;
+  }
+  .unit-suffix {
+    font-size: 11.5px !important;
+  }
+  table {
+    font-size: 13px !important;
+  }
+  .portion-item b {
+    font-size: 15px !important;
+  }
+  .kpi b {
+    font-size: 18px !important;
+  }
+  .btn, .fixed-action-dock .btn {
+    font-size: 15px !important;
+  }
+}
+
+
+/* v40 fix unit text clipping in price list */
+.ingredient-list-head,
+.ingredient-row {
+  grid-template-columns: 16px minmax(0, 1.15fr) minmax(76px, 0.9fr) 92px 24px !important;
+  column-gap: 8px !important;
+}
+.ingredient-row-unit {
+  white-space: normal !important;
+  overflow-wrap: break-word;
+  word-break: keep-all;
+  line-height: 1.35;
+  width: auto !important;
+  min-width: 0 !important;
+}
+@media (max-width: 700px) {
+  .ingredient-list {
+    padding: 0 10px !important;
+  }
+  .ingredient-list-head,
+  .ingredient-row {
+    grid-template-columns: 16px minmax(0, 1.1fr) minmax(74px, 0.9fr) 82px 22px !important;
+    column-gap: 6px !important;
+  }
+  .ingredient-row-unit {
+    white-space: normal !important;
+    line-height: 1.35;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+}
+
+/* Final mobile input zoom safeguard: keep all editable controls at the iOS 16px threshold. */
+@media(max-width:700px){
+  input, select, textarea, .ingredient-form input, .ingredient-form select, #priceTables input[data-price]{
+    font-size:16px !important;
+  }
+}
+#portionResults{font-variant-numeric:tabular-nums;--pc-muted:#596682;font-size:14px}
+#portionResults [hidden],#portionResults[hidden]{display:none!important}
+#portionResults .portion-hero{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:22px;text-align:center}
+#pcHero div+div{border-left:1px solid #dce1fa}
+#pcHero b{display:block;font-size:clamp(20px,4vw,28px);color:#4156c5;margin:5px 0}
+#pcHero span,#portionResults small,.pcHint,#pcNotice{font-size:13px;line-height:1.65;color:var(--pc-muted,#596682);font-weight:400}
+#portionResults small{display:block}
+.pcLine,#portionResults summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0}
+#portionResults .pcLine h2{margin:0}
+#pcReset{border:none;background:none;font:inherit;font-size:13px;color:#4156c5;cursor:pointer;padding:8px 0}
+#portionResults details,.pcEntry{border-top:1px solid var(--line)}
+#portionResults summary{cursor:pointer;font-weight:600;min-height:52px}
+#portionResults summary:after{content:'＋';color:var(--blue)}
+#portionResults details[open] summary:after{content:'−'}
+#portionResults summary small{margin-left:auto}
+#portionResults .pcEntry>span:first-child{overflow-wrap:anywhere;font-weight:600}
+#portionResults .pcEntry>span:last-child{display:flex;align-items:center;gap:7px;min-width:116px;justify-content:flex-end;color:var(--pc-muted)}
+#portionResults input{max-width:88px;text-align:right;padding:8px 10px;height:42px;font-size:16px;appearance:textfield}
+#portionResults input::-webkit-inner-spin-button{appearance:none}
+#portionResults input:invalid{border-color:var(--danger)}
+#pcFoods,#pcSup,#pcTable{margin:14px 0}
+#pcEnergy,#pcCount{background:var(--blue-3);padding:12px 14px;border-radius:12px}
+#pcWarn,#portionResults .issue{color:#a03d29}
+#pcWarn:not(:empty){margin-top:12px}
+#portionResults .good{color:#176d56}
+#portionResults a{color:#4156c5}
+@media(max-width:560px){
+#portionResults .portion-hero{padding:14px 2px}
+#pcHero span,#portionResults small{font-size:12px}
+#portionResults .pcLine h2{font-size:17px}
+}
+#portionResults #pcWarn{font-size:13px;line-height:1.7}
+#portionResults #pcWarn.good{color:#176d56}
+#portionResults .pcEntry>span:first-child{font-size:14px;color:var(--ink)}
+#hintpcF0{white-space:pre-line}
+
+#settings .subtab:not(.active){color:#55627a}
+#portionResults .pcBadge{
+ display:inline-flex;align-items:center;justify-content:center;justify-self:end;
+ font-size:13px;font-weight:650;line-height:1.45;padding:5px 10px;
+ border-radius:8px;white-space:nowrap;background:#eef1f6;color:#495875
+}
+#portionResults .pcBadge.ok{color:#106448;background:#e2f6ed}
+#portionResults .pcBadge.low,#portionResults .pcBadge.check{color:#904700;background:#fff0d6}
+#portionResults .pcBadge.high{color:#ac283c;background:#ffe6ea}
+#pcSup summary{gap:8px;font-size:15px;min-height:61px}
+#pcSup summary:after{font-size:18px}
+#pcSup summary .pcBadge{margin-left:auto}
+.pcBar{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--blue-3);border-radius:12px;padding:9px 12px}
+#pcCount{font-size:14px;font-weight:650;padding:0}
+#pcFilter{font:inherit;font-weight:600;font-size:13px;cursor:pointer;color:#344bc6;background:white;border:1px solid #ccd4ff;border-radius:9px;padding:9px 12px}
+#pcFilter[aria-pressed=true]{background:#4458d6;color:#fff;border-color:transparent}
+@media(max-width:680px){
+ #portionResults .pcBadge{padding:5px 8px;font-size:12.5px}
+ #pcSup summary{font-size:14px;gap:5px}
+ #pcFilter{padding:9px 7px}
+ #pcCount{font-size:13px}
+}
+
+
+#pcTable .pcN{display:grid;grid-template-columns:1.55fr 1fr 1fr .85fr minmax(158px,1.35fr);gap:5px;align-items:center;text-align:right;font-size:14px;padding:12px 10px;border-bottom:1px solid var(--line)}
+#pcTable .pcN>:first-child{text-align:left;font-weight:600}
+#pcTable .pcN small{display:inline;font-size:12px}
+#pcTable em{font-style:normal}
+#pcTable .head{position:sticky;top:var(--nav-height,52px);background:white;z-index:4;color:#46516a;font-size:13px;font-weight:600;padding-block:13px;box-shadow:0 2px 3px #24315a08}
+#pcTable h3{display:flex;align-items:center;justify-content:space-between;background:#e9edfc;border-left:4px solid var(--blue);color:#222f59;font-size:16px;line-height:1.45;padding:12px 14px;margin:20px 0 0;border-radius:0 9px 9px 0}
+#pcTable h3 small{color:#42537c;font-weight:550;font-size:13px}
+#pcTable .head+h3{margin-top:4px}
+.compactStatus{display:none}
+@media(max-width:680px){
+ #pcTable h3{font-size:15px;padding:11px 9px;margin-top:14px}
+ #pcTable h3 small{font-size:12px}
+ #pcTable .pcN{grid-template-columns:minmax(0,1.95fr) repeat(3,minmax(0,1fr));gap:5px 3px;padding:11px 1px;font-size:13px}
+ #pcTable .pcN:not(.head)>span:first-child{font-size:14px}
+ #pcTable .pcN:not(.head)>em{grid-row:2;grid-column:1/-1;justify-self:start;padding:3px 7px;font-size:12px}
+ #pcTable .head em{display:none}
+ .compactStatus{display:inline}
+ #pcTable .pcN>*{overflow-wrap:anywhere}
+}
+@media(max-width:359px){#pcTable .pcN{font-size:12px}}
+</style>
+
+
+
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="cat">🐈</div>
+    <div class="hero-copy">
+      <div class="eyebrow">RAW FEEDING PLANNER</div>
+      <h1>貓貓生肉計算機</h1>
+      <div class="sub">餵食設定、每日份量，同落單計算放埋一齊。</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="settings">餵食設定</button>
+    <button class="tab" data-tab="rawcalc">落單計算機</button>
+    <button class="tab" data-tab="prices">價目表</button>
+  </div>
+
+  <section id="settings" class="panel active">
+    <div class="subtabs" role="tablist" aria-label="餵食設定">
+      <button class="subtab active" type="button" data-subtab="feeding" role="tab" aria-controls="feedingSubpanel" aria-selected="true">餵食設定</button>
+      <button class="subtab" type="button" data-subtab="portion" role="tab" aria-controls="portionSubpanel" aria-selected="false">生肉計算機</button>
+    </div>
+    <div id="feedingSubpanel" class="subpanel active" data-subpanel="feeding">
+    <div class="card">
+      <div class="section-head-row">
+        <h2>每日份量</h2>
+        <button type="button" class="clear-mini" id="clearDailyBtn">清除全部</button>
+      </div>
+      <div class="grid">
+        <div class="field"><label>高脂肉</label><input id="gHigh" type="number" min="0" step="any" inputmode="decimal" placeholder="請輸入份量"><span class="unit-suffix">g/日</span></div>
+        <div class="field"><label>低脂 A</label><input id="gLowA" type="number" min="0" step="any" inputmode="decimal" placeholder="請輸入份量"><span class="unit-suffix">g/日</span></div>
+        <div class="field"><label>低脂 B</label><input id="gLowB" type="number" min="0" step="any" inputmode="decimal" placeholder="請輸入份量"><span class="unit-suffix">g/日</span></div>
+        <div class="field"><label>心</label><input id="gHeart" type="number" min="0" step="any" inputmode="decimal" placeholder="請輸入份量"><span class="unit-suffix">g/日</span></div>
+        <div class="field"><label>肝</label><input id="gLiver" type="number" min="0" step="any" inputmode="decimal" placeholder="請輸入份量"><span class="unit-suffix">g/日</span></div>
+        <div class="field"><label>第二內臟</label><input id="gSecond" type="number" min="0" step="any" inputmode="decimal" placeholder="請輸入份量"><span class="unit-suffix">g/日</span></div>
+        <div class="field"><label>骨</label><input id="gBone" type="number" min="0" step="any" inputmode="decimal" placeholder="請輸入份量"><span class="unit-suffix">g/日</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>落單設定</h2>
+      <div class="grid">
+        <div class="field">
+          <label>收貨日期</label>
+          <select id="deliveryWeekday">
+            <option value="" selected disabled>請選擇收貨日期</option>
+            <option value="1">星期一</option>
+            <option value="2">星期二</option>
+            <option value="3">星期三</option>
+            <option value="4">星期四</option>
+            <option value="5">星期五</option>
+            <option value="6">星期六</option>
+            <option value="0">星期日</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>最遲落單</label>
+          <select id="orderWeekday">
+            <option value="" selected disabled>請選擇最遲落單日</option>
+            <option value="1">星期一</option>
+            <option value="2">星期二</option>
+            <option value="3">星期三</option>
+            <option value="4">星期四</option>
+            <option value="5">星期五</option>
+            <option value="6">星期六</option>
+            <option value="0">星期日</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>最低送貨金額</label>
+          <input id="minOrder" type="number" min="0" step="1" inputmode="decimal" placeholder="請輸入最低金額">
+          <span class="unit-suffix">$</span>
+        </div>
+
+        <div class="field">
+          <label>金額上限(每包肉)</label>
+          <div class="limit-control">
+            <div class="limit-input">
+              <input id="maxDaily" type="number" min="0" step="1" inputmode="decimal" aria-label="每包肉金額上限" placeholder="請輸入金額">
+              <span class="limit-currency">$</span>
+            </div>
+            <button type="button" class="unlimited-toggle" id="maxDailyUnlimitedBtn" aria-pressed="false">不限</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-with-tip">
+            <label>最少日數(每轉訂肉)</label>
+            <button type="button" class="info-tip" aria-label="最少日數說明">
+              i
+              <span class="tooltip-bubble" role="tooltip">用於建議每轉訂幾多日份量，系統會喺設定範圍內比較，揀食完後剩貨最少嘅方案。</span>
+            </button>
+          </div>
+          <input id="minDays" type="number" min="1" step="1" inputmode="numeric" placeholder="請輸入最少日數">
+          <span class="unit-suffix">日</span>
+        </div>
+
+        <div class="field">
+          <div class="label-with-tip">
+            <label>最多日數(每轉訂肉)</label>
+            <button type="button" class="info-tip" aria-label="最多日數說明">
+              i
+              <span class="tooltip-bubble" role="tooltip">用於建議每轉訂幾多日份量，系統會喺設定範圍內比較，揀食完後剩貨最少嘅方案。</span>
+            </button>
+          </div>
+          <input id="maxDays" type="number" min="1" step="1" inputmode="numeric" placeholder="請輸入最多日數">
+          <span class="unit-suffix">日</span>
+        </div>
+      </div>
+      <div class="note settings-note">按你選擇嘅星期，自動計算實際收貨日期同最遲落單日期。</div>
+    </div>
+  </div>
+    <div id="portionSubpanel" class="subpanel" data-subpanel="portion">
+    <div class="card">
+      <h2>每日份量建議</h2>
+      <div class="section-lead">填妥貓貓資料後，即時顯示每日食量、熱量同飲水量。</div>
+      <div class="grid">
+        <div class="field">
+          <label>年齡</label>
+          <div class="split-inputs">
+            <div class="unit-field"><input id="portionAgeYears" type="number" min="0" step="1" inputmode="numeric" placeholder="請輸入歲數"><span class="unit-suffix">歲</span></div>
+            <div class="unit-field"><input id="portionAgeMonths" type="number" min="0" max="11" step="1" inputmode="numeric" placeholder="月數"><span class="unit-suffix">月</span></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>目標體重</label>
+          <input id="portionWeight" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="請輸入體重">
+          <span class="unit-suffix">kg</span>
+        </div>
+
+        <div class="field">
+          <label>飲食方式</label>
+          <select id="portionDiet">
+            <option value="" selected disabled>請選擇飲食方式</option>
+            <option value="withBones">連骨</option>
+            <option value="boneless">無骨</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>已絕育？</label>
+          <select id="portionNeutered">
+            <option value="" selected disabled>請選擇</option>
+            <option value="yes">是</option>
+            <option value="no">否</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>活動量</label>
+          <select id="portionActive">
+            <option value="" selected disabled>請選擇</option>
+            <option value="no">低</option><option value="mid">中</option><option value="yes">高</option></select>
+        </div>
+      </div>
+    </div>
+
+    <div id="pcNotice" class="section-lead" role="status"></div>
+<div id="portionResults" hidden>
+ <div class="card">
+  <div class="portion-hero" id="pcHero"></div>
+  <div class="pcLine"><h2>每日食材分配</h2><button id="pcReset" type="button">回復建議份量</button></div>
+  <div class="pcHint">改總量會按預設比例重新分配。單獨改食材，只會更新總量同營養分析。</div>
+  <div id="pcFoods"></div>
+  <div class="pcHint" id="pcEnergy" aria-live="polite"></div>
+  <div id="pcWarn"></div>
+ </div>
+ <div class="card">
+  <h2>營養補充品</h2>
+  <div class="pcHint">輸入每日實際用量。同組產品嘅估算追加量係各自獨立嘅選項，唔好全部一齊加。請核對產品標籤。</div>
+  <div id="pcSup"></div>
+ </div>
+ <div class="card">
+  <h2>營養分析</h2>
+  <div class="pcBar"><div id="pcCount" role="status"></div><button type="button" id="pcFilter" aria-pressed="false">只睇需留意</button></div>
+  <div id="pcTable"></div>
+  <div class="pcHint">按食譜熱量換算每日參考值。「—」代表未列上限或無法計算。數值只供估算，尤其幼貓配方，請交由獸醫營養專業人員核對。</div>
+  <details><summary>計算方法及資料來源</summary>
+  <p class="pcHint">食材及補充品參考 <a href="https://www.catraws.com/raw-calculator/#crc-nutri" target="_blank" rel="noopener">CATRAWS</a>，依次以雞頸、去骨雞腿、雞胸、雞心、雞肝及<a href="https://foodcompositionafrica.com/foods/usda-169449.html" target="_blank" rel="noopener">生牛腎（USDA 169449）</a>估算。牛腎嘅牛磺酸、離胺酸及碘未有計入。實際肉類及產品成分可能有差異。</p>
+  <p class="pcHint">每日熱量按 70 × 體重（kg）⁰·⁷⁵ × 系數估算。3 至 12 個月按幼貓計，成年已絕育高活動量沿用中活動量數值，未絕育成貓按未絕育類別計。無骨時按高低脂肉原比例分配純骨重量。鈣補充量以鈣磷比 1.2 估算，另需檢查鈣、磷各自有冇達標。</p></details>
+ </div>
+</div>
+
+  
+    </div>
+  </section>
+
+  <section id="rawcalc" class="panel">
+    <div id="orderSubpanel">
+    <div class="card">
+      <h2><span class="step">01</span> 自選餐單</h2><div class="section-lead">揀肉、內臟同骨。</div>
+      <div class="grid">
+        <div class="date-wrap field">
+          <label>開始日期</label>
+          <button type="button" class="date-control" id="dateControl" aria-label="選擇第一包日期">
+            <span id="startDateDisplay">2026年11月14日</span>
+            <span class="date-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="16" rx="3"></rect>
+                <path d="M8 3v4M16 3v4M3 10h18"></path>
+              </svg>
+            </span>
+          </button>
+          <input id="startDate" class="date-native-hidden" type="date" value="2026-11-14" tabindex="-1" aria-hidden="true">
+          <div id="calendarPopup" class="calendar-popup" role="dialog" aria-label="選擇第一包日期" hidden>
+            <div class="calendar-head">
+              <button type="button" id="calPrev" class="cal-nav" aria-label="上個月">‹</button>
+              <strong id="calMonthLabel"></strong>
+              <button type="button" id="calNext" class="cal-nav" aria-label="下個月">›</button>
+            </div>
+            <div class="calendar-weekdays"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+            <div id="calendarDays" class="calendar-days"></div>
+            <div class="calendar-foot">
+              <button type="button" id="calToday" class="cal-today">今日</button>
+              <button type="button" id="calClose" class="cal-close">完成</button>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>日數</label>
+          <select id="mode">
+            <option value="auto">自動建議</option>
+            <option value="fixed" selected>指定日數</option>
+          </select>
+        </div>
+        <div id="fixedWrap" class="field" style="display:block">
+          <label>指定日數</label>
+          <input id="fixedDays" type="number" min="1" value="20">
+        </div>
+        <div class="field">
+          <label>高脂肉</label>
+          <select id="highFat"></select>
+        </div>
+        <div class="field">
+          <label>低脂肉 A</label>
+          <select id="lowFatA"></select>
+        </div>
+        <div class="field">
+          <label>低脂肉 B</label>
+          <select id="lowFatB"></select>
+        </div>
+        <div class="field">
+          <label>心</label>
+          <select id="heart"></select>
+        </div>
+        <div class="field">
+          <label>肝</label>
+          <select id="liver"></select>
+        </div>
+        <div class="field">
+          <label>第二內臟</label>
+          <select id="secondOrgan"></select>
+        </div>
+        <div class="field">
+          <label>骨</label>
+          <select id="bone"></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">02</span> 上次剩貨</h2>
+      <div class="note">按類別填剩餘重量（g）。</div>
+      <div id="inventoryGrid" class="grid" style="margin-top:12px"></div>
+    </div>
+
+    <div id="results"></div>
+  
+    </div>
+
+    </section>
+
+
+  <section id="prices" class="panel">
+    <div class="card">
+      <div class="result-title"><h2>價目表</h2><button type="button" class="btn add-ingredient-main" id="addIngredientBtn">＋ 新增</button></div>
+      <div class="note">「高脂 / 低脂」係你目前餵食分類，不是供應商標示的脂肪百分比。</div>
+      <div id="priceTables"></div>
+    </div>
+  </section>
+
+  <div class="fixed-action-dock" id="fixedActionDock" aria-live="polite">
+    <button type="button" class="btn" id="saveBtn">儲存</button>
+    <button type="button" class="btn" id="calcBtn" hidden>立即計算</button>
+    <button type="button" class="btn" id="portionCalcBtn" hidden>套用至餵食設定</button>
+    <button type="button" class="btn" id="savePricesBtn" hidden disabled>儲存</button>
+  </div>
+
+  <div class="footer">
+    此工具用作你自己的購物及分裝計算，不代替獸醫營養配方。價目以你提供的 2026-06-01 供應商清單為基礎；供應商註明價格可隨時更改。lb 以 453.592g 計。
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY='catRawCalcV26';
+const LEGACY_STORAGE_KEY='catRawCalc';
+const LB=453.592;
+let products = [
+  {id:'chicken_thigh',name:'泰國無激素無骨連皮雞上髀肉',cat:'高脂肉',unitLabel:'2kg/包',unitG:2000,price:118},
+  {id:'pork_shank',name:'西班牙 Batalle 白豚豬展',cat:'高脂肉',unitLabel:'1lb',unitG:LB,price:52},
+
+  {id:'chicken_breast',name:'泰國雞胸',cat:'低脂肉',unitLabel:'1kg/包',unitG:1000,price:88},
+  {id:'beef_knuckle_br',name:'巴西 Frigon 牛冧',cat:'低脂肉',unitLabel:'1lb',unitG:LB,price:58},
+  {id:'beef_knuckle_nz',name:'紐西蘭 Silver Fern 草飼牛冧',cat:'低脂肉',unitLabel:'1lb',unitG:LB,price:70},
+  {id:'pork_tenderloin',name:'美國 PF 豬柳',cat:'低脂肉',unitLabel:'1lb',unitG:LB,price:68},
+  {id:'turkey_breast',name:'歐洲火雞胸',cat:'低脂肉',unitLabel:'1lb',unitG:LB,price:78},
+  {id:'venison',name:'紐西蘭 Silver Fern 無骨鹿肩肉',cat:'低脂肉',unitLabel:'1lb',unitG:LB,price:105},
+  {id:'beef_tenderloin',name:'紐西蘭草飼牛柳',cat:'低脂肉',unitLabel:'1lb',unitG:LB,price:138},
+  {id:'duck_breast',name:'泰國去皮鴨胸',cat:'低脂肉',unitLabel:'2包 (約260–360g)',unitG:310,price:85},
+  {id:'lamb_tenderloin',name:'清真羊柳',cat:'低脂肉',unitLabel:'1kg',unitG:1000,price:185},
+
+  {id:'beef_heart',name:'本地牛心',cat:'肌肉內臟',unitLabel:'100g',unitG:100,price:20},
+  {id:'pork_heart',name:'本地豬心',cat:'肌肉內臟',unitLabel:'100g',unitG:100,price:20},
+  {id:'chicken_heart',name:'本地雞心',cat:'肌肉內臟',unitLabel:'10粒',unitG:180,price:50,pcs:10},
+  {id:'duck_heart',name:'本地鴨心',cat:'肌肉內臟',unitLabel:'10粒',unitG:180,price:88,pcs:10},
+  {id:'beef_tripe',name:'本地牛草胃',cat:'肌肉內臟',unitLabel:'100g',unitG:100,price:30},
+  {id:'duck_gizzard',name:'本地鴨胗',cat:'肌肉內臟',unitLabel:'100g',unitG:100,price:30},
+  {id:'turkey_gizzard',name:'美國火雞胗',cat:'肌肉內臟',unitLabel:'100g',unitG:100,price:25},
+  {id:'ox_tongue',name:'巴西牛舌',cat:'肌肉內臟',unitLabel:'100g',unitG:100,price:20},
+  {id:'beef_lung',name:'紐西蘭牛肺',cat:'肌肉內臟',unitLabel:'100g',unitG:100,price:20},
+
+  {id:'chicken_liver',name:'本地雞肝',cat:'肝',unitLabel:'100g',unitG:100,price:20},
+  {id:'beef_liver',name:'本地牛肝',cat:'肝',unitLabel:'100g',unitG:100,price:22},
+  {id:'pork_liver',name:'本地豬肝',cat:'肝',unitLabel:'100g',unitG:100,price:25},
+  {id:'duck_liver',name:'本地鴨肝',cat:'肝',unitLabel:'100g',unitG:100,price:30},
+
+  {id:'beef_kidney',name:'本地牛腎',cat:'第二內臟',unitLabel:'100g',unitG:100,price:20},
+  {id:'beef_spleen',name:'本地牛脾',cat:'第二內臟',unitLabel:'100g',unitG:100,price:20},
+  {id:'pork_spleen',name:'本地豬脾',cat:'第二內臟',unitLabel:'100g',unitG:100,price:20},
+
+  {id:'chicken_neck_cut',name:'本地無激素粒粒雞頸',cat:'骨',unitLabel:'300g',unitG:300,price:38},
+  {id:'chicken_neck',name:'本地無激素完整雞頸',cat:'骨',unitLabel:'300g',unitG:300,price:33}
+];
+
+const $=id=>document.getElementById(id);
+const pById=id=>products.find(p=>p.id===id);
+const fmt=n=>Math.round(n*100)/100;
+const money=n=>'$'+fmt(n).toFixed(2);
+
+function optionsFor(cat, selected){
+  return products.filter(p=>p.cat===cat).map(p=>`<option value="${p.id}" ${p.id===selected?'selected':''}>${p.name}｜${p.unitLabel}｜$${p.price}</option>`).join('');
+}
+
+function formatDateHK(iso){
+  if(!iso) return '請選擇日期';
+  const [y,m,d]=iso.split('-').map(Number);
+  return `${y}年${m}月${d}日`;
+}
+let calendarView = null;
+
+function isoLocalDate(date){
+  const y=date.getFullYear();
+  const m=String(date.getMonth()+1).padStart(2,'0');
+  const d=String(date.getDate()).padStart(2,'0');
+  return `${y}-${m}-${d}`;
+}
+let autoStartDate = true;
+function refreshAutoStartDate(){
+  if(!autoStartDate) return;
+  const today=isoLocalDate(new Date());
+  if($('startDate').value!==today){
+    $('startDate').value=today;
+    $('startDateDisplay').textContent=formatDateHK(today);
+    calendarView=null;
+  }
+}
+function parseLocalDate(iso){
+  const [y,m,d]=iso.split('-').map(Number);
+  return new Date(y,m-1,d,12,0,0);
+}
+function closeDatePicker(){
+  $('calendarPopup').hidden=true;
+  $('dateControl').setAttribute('aria-expanded','false');
+}
+function renderCalendar(){
+  if(!calendarView) calendarView=parseLocalDate($('startDate').value || isoLocalDate(new Date()));
+  const year=calendarView.getFullYear(), month=calendarView.getMonth();
+  $('calMonthLabel').textContent=`${year}年${month+1}月`;
+  const first=new Date(year,month,1,12);
+  const gridStart=new Date(year,month,1-first.getDay(),12);
+  const selected=$('startDate').value;
+  const today=isoLocalDate(new Date());
+  let html='';
+  for(let i=0;i<42;i++){
+    const d=new Date(gridStart);
+    d.setDate(gridStart.getDate()+i);
+    const iso=isoLocalDate(d);
+    const cls=['cal-day'];
+    if(d.getMonth()!==month) cls.push('muted');
+    if(iso===selected) cls.push('selected');
+    if(iso===today) cls.push('today');
+    html+=`<button type="button" class="${cls.join(' ')}" data-date="${iso}" aria-label="${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日" ${iso===selected?'aria-pressed="true"':'aria-pressed="false"'}>${d.getDate()}</button>`;
+  }
+  $('calendarDays').innerHTML=html;
+}
+function openDatePicker(){
+  calendarView=parseLocalDate($('startDate').value || isoLocalDate(new Date()));
+  renderCalendar();
+  $('calendarPopup').hidden=false;
+  $('dateControl').setAttribute('aria-expanded','true');
+}
+function selectCalendarDate(iso){
+  autoStartDate=false;
+  $('startDate').value=iso;
+  $('startDateDisplay').textContent=formatDateHK(iso);
+  closeDatePicker();
+  $('dateControl').focus({preventScroll:true});
+  updateCalcButtonState();
+}
+
+
+const customSelectIds=['mode','highFat','lowFatA','lowFatB','heart','liver','secondOrgan','bone','deliveryWeekday','orderWeekday','portionDiet','portionNeutered','portionActive','ingredientCategory','ingredientUnit'];
+
+function choiceParts(text){
+  const parts=String(text||'').split('｜').map(x=>x.trim()).filter(Boolean);
+  return {main:parts[0]||'',meta:parts.slice(1).join(' · ')};
+}
+
+function buildChoiceMenu(select){
+  if(!select) return;
+  select.classList.add('native-select-hidden');
+  let wrap=select.nextElementSibling;
+  if(!wrap || !wrap.classList.contains('choice-wrap')){
+    wrap=document.createElement('div');
+    wrap.className='choice-wrap';
+    wrap.innerHTML=`<button type="button" class="choice-control" aria-haspopup="listbox" aria-expanded="false">
+      <span class="choice-value"></span>
+      <span class="choice-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg>
+      </span>
+    </button><div class="choice-menu" role="listbox" hidden></div>`;
+    select.insertAdjacentElement('afterend',wrap);
+
+    const control=wrap.querySelector('.choice-control');
+    control.addEventListener('click',(event)=>{
+      /* Prevent the wrapping label from activating the hidden native select on desktop and mobile. */
+      if(select.closest('.ingredient-modal')){
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      const menu=wrap.querySelector('.choice-menu');
+      const opening=menu.hidden;
+      closeAllChoiceMenus(wrap);
+      if(opening && select.closest('.ingredient-modal')){
+        const rect=control.getBoundingClientRect();
+        const below=Math.max(120,window.innerHeight-rect.bottom-16);
+        const above=Math.max(120,rect.top-16);
+        const maxHeight=Math.min(320,Math.max(below,above));
+        const openAbove=below<Math.min(220,above);
+
+        /* On phones, keep the ingredient dialog menu inside the visible viewport. */
+        if(window.matchMedia('(max-width: 640px)').matches){
+          const viewportWidth=document.documentElement.clientWidth || window.innerWidth;
+          const sideGap=12;
+          const availableWidth=Math.max(0,viewportWidth-sideGap*2);
+          const menuWidth=Math.min(rect.width,availableWidth);
+          const left=Math.min(
+            Math.max(rect.left,sideGap),
+            Math.max(sideGap,viewportWidth-sideGap-menuWidth)
+          );
+          menu.style.left=left+'px';
+          menu.style.width=menuWidth+'px';
+          menu.style.minWidth='0';
+          menu.style.maxWidth=availableWidth+'px';
+        }else{
+          menu.style.left=rect.left+'px';
+          menu.style.width=rect.width+'px';
+          menu.style.minWidth='';
+          menu.style.maxWidth='';
+        }
+        menu.style.maxHeight=maxHeight+'px';
+        menu.style.top=openAbove?'auto':(rect.bottom+8)+'px';
+        menu.style.bottom=openAbove?(window.innerHeight-rect.top+8)+'px':'auto';
+      }
+      wrap.classList.toggle('open',opening);
+      menu.hidden=!opening;
+      control.setAttribute('aria-expanded',opening?'true':'false');
+    });
+
+    wrap.querySelector('.choice-menu').addEventListener('click',(event)=>{
+      /* Keep option selection inside the custom menu; do not activate the wrapping label or native select. */
+      if(select.closest('.ingredient-modal')){
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      const option=event.target.closest('[data-choice-value]');
+      if(!option) return;
+      select.value=option.dataset.choiceValue;
+      syncChoiceMenu(select);
+      wrap.classList.remove('open');
+      wrap.querySelector('.choice-menu').hidden=true;
+      control.setAttribute('aria-expanded','false');
+      select.dispatchEvent(new Event('change',{bubbles:true}));
+      control.focus({preventScroll:true});
+    });
+  }
+  syncChoiceMenu(select);
+}
+
+function syncChoiceMenu(select){
+  const wrap=select.nextElementSibling;
+  if(!wrap || !wrap.classList.contains('choice-wrap')) return;
+  const selected=select.options[select.selectedIndex];
+  wrap.querySelector('.choice-value').textContent=selected?.textContent||'請選擇';
+  wrap.querySelector('.choice-menu').innerHTML=[...select.options].map(opt=>{
+    const p=choiceParts(opt.textContent);
+    const isSelected=opt.value===select.value;
+    return `<button type="button" class="choice-option${isSelected?' selected':''}" role="option" aria-selected="${isSelected?'true':'false'}" data-choice-value="${opt.value}">
+      <span class="choice-option-copy"><span class="choice-option-main">${p.main}</span>${p.meta?`<span class="choice-option-meta">${p.meta}</span>`:''}</span>
+      ${isSelected?'<span class="choice-check">✓</span>':''}
+    </button>`;
+  }).join('');
+}
+
+function refreshCustomSelects(){
+  customSelectIds.forEach(id=>buildChoiceMenu($(id)));
+}
+
+function closeAllChoiceMenus(exceptWrap=null){
+  document.querySelectorAll('.choice-wrap').forEach(wrap=>{
+    if(wrap===exceptWrap) return;
+    wrap.classList.remove('open');
+    const menu=wrap.querySelector('.choice-menu');
+    const control=wrap.querySelector('.choice-control');
+    if(menu) menu.hidden=true;
+    if(control) control.setAttribute('aria-expanded','false');
+  });
+}
+
+function populate(){
+  $('highFat').innerHTML=optionsFor('高脂肉','chicken_thigh');
+  $('lowFatA').innerHTML=optionsFor('低脂肉','beef_knuckle_br');
+  $('lowFatB').innerHTML=optionsFor('低脂肉','turkey_breast');
+  $('heart').innerHTML=optionsFor('肌肉內臟','beef_heart');
+  $('liver').innerHTML=optionsFor('肝','chicken_liver');
+  $('secondOrgan').innerHTML=optionsFor('第二內臟','beef_kidney');
+  $('bone').innerHTML=optionsFor('骨','chicken_neck_cut');
+  renderInventory();
+  renderPriceTables();
+  refreshCustomSelects();
+}
+const inventoryDefs=[
+  {key:'highFat',label:'高脂肉'},
+  {key:'lowFat',label:'低脂肉'},
+  {key:'heart',label:'心'},
+  {key:'liver',label:'肝'},
+  {key:'secondOrgan',label:'第二內臟'},
+  {key:'bone',label:'骨'}
+];
+function renderInventory(){
+  const prev={};
+  document.querySelectorAll('[data-inv-cat]').forEach(x=>prev[x.dataset.invCat]=x.value);
+  $('inventoryGrid').innerHTML=inventoryDefs.map(x=>
+    `<div class="field"><label>${x.label}</label><input type="number" min="0" step="1" inputmode="decimal" data-inv-cat="${x.key}" value="${prev[x.key]??''}" placeholder="請輸入剩貨"></div>`
+  ).join('');
+}
+function inventoryCategoryG(key){
+  const el=document.querySelector(`[data-inv-cat="${key}"]`);
+  return Number(el?.value||0);
+}
+function categoryKeyForId(id){
+  if(id===$('highFat').value) return 'highFat';
+  if(id===$('lowFatA').value || id===$('lowFatB').value) return 'lowFat';
+  if(id===$('heart').value) return 'heart';
+  if(id===$('liver').value) return 'liver';
+  if(id===$('secondOrgan').value) return 'secondOrgan';
+  if(id===$('bone').value) return 'bone';
+  return null;
+}
+function dailyMap(){
+  return {
+    [$('highFat').value]:Number($('gHigh').value),
+    [$('lowFatA').value]:(Number($('gLowA').value)+( $('lowFatA').value===$('lowFatB').value ? Number($('gLowB').value):0 )),
+    ...($('lowFatA').value===$('lowFatB').value?{}:{[$('lowFatB').value]:Number($('gLowB').value)}),
+    [$('heart').value]:Number($('gHeart').value),
+    [$('liver').value]:Number($('gLiver').value),
+    [$('secondOrgan').value]:Number($('gSecond').value),
+    [$('bone').value]:Number($('gBone').value)
+  };
+}
+function baseOrder(days){
+  const dm=dailyMap(), rows=[];
+  const entries=Object.entries(dm).map(([id,gpd])=>({id,gpd,p:pById(id),need:gpd*days,catKey:categoryKeyForId(id)}));
+  const catNeeds={};
+  entries.forEach(r=>catNeeds[r.catKey]=(catNeeds[r.catKey]||0)+r.need);
+  let total=0;
+  for(const r of entries){
+    const catStock=inventoryCategoryG(r.catKey);
+    const totalCatNeed=catNeeds[r.catKey]||0;
+    const stock=totalCatNeed>0 ? catStock*(r.need/totalCatNeed) : 0;
+    const short=Math.max(0,r.need-stock);
+    const packs=Math.ceil(short/r.p.unitG-1e-12);
+    const buyG=packs*r.p.unitG, cost=packs*r.p.price, leftover=stock+buyG-r.need;
+    total+=cost;
+    rows.push({...r,stock,packs,buyG,cost,leftover});
+  }
+  return {days,rows,total};
+}
+function topUpToMinimum(order,minOrder){
+  if(order.total>=minOrder) return {...order, topups:[]};
+  const rows=order.rows;
+  let best=null;
+  // Search up to 5 extra packs for each selected ingredient by DFS with pruning.
+  const cand=rows.map(r=>r.p);
+  function dfs(i,extraCost,extraG,counts){
+    const current=order.total+extraCost;
+    if(current>=minOrder){
+      const leftovers=rows.reduce((s,r,idx)=>s+r.leftover+(counts[idx]||0)*r.p.unitG,0);
+      const over=current-minOrder;
+      const score=[leftovers, over, current];
+      if(!best || score[0]<best.score[0]-1e-9 || 
+         (score[0]===best.score[0] && (score[1]<best.score[1]-1e-9 || (score[1]===best.score[1] && score[2]<best.score[2])))){
+        best={counts:[...counts],extraCost,score};
+      }
+      return;
+    }
+    if(i>=cand.length) return;
+    // cap extras, enough for practical use
+    for(let k=0;k<=5;k++){
+      counts[i]=k;
+      dfs(i+1,extraCost+k*cand[i].price,extraG+k*cand[i].unitG,counts);
+    }
+    counts[i]=0;
+  }
+  dfs(0,0,0,new Array(cand.length).fill(0));
+  if(!best) return {...order,topups:[]};
+  const newRows=rows.map((r,i)=>({...r,packs:r.packs+best.counts[i],buyG:r.buyG+best.counts[i]*r.p.unitG,cost:r.cost+best.counts[i]*r.p.price,leftover:r.leftover+best.counts[i]*r.p.unitG}));
+  const topups=newRows.map((r,i)=>best.counts[i]?{name:r.p.name,packs:best.counts[i]}:null).filter(Boolean);
+  return {days:order.days,rows:newRows,total:order.total+best.extraCost,topups};
+}
+function dateAdd(dateStr,delta){
+  const d=new Date(dateStr+'T12:00:00');
+  d.setDate(d.getDate()+delta);
+  return d;
+}
+function fdate(d){return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`}
+const WEEKDAY_NAMES=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+function weekdayName(day){return WEEKDAY_NAMES[Number(day)]||''}
+function latestWeekdayOnOrBefore(d,targetDay){
+  const x=new Date(d);
+  const back=(x.getDay()-Number(targetDay)+7)%7;
+  x.setDate(x.getDate()-back);
+  return x;
+}
+function latestWeekdayBefore(d,targetDay){
+  const x=new Date(d);
+  let back=(x.getDay()-Number(targetDay)+7)%7;
+  if(back===0) back=7;
+  x.setDate(x.getDate()-back);
+  return x;
+}
+function scheduleFor(days){
+  const start=$('startDate').value;
+  const last=dateAdd(start,days-1);
+  const deliveryRaw=$('deliveryWeekday').value;
+  const orderRaw=$('orderWeekday').value;
+  const hasDelivery=deliveryRaw!=='';
+  const hasOrder=orderRaw!=='';
+  const deliveryDay=hasDelivery?Number(deliveryRaw):NaN;
+  const orderDay=hasOrder?Number(orderRaw):NaN;
+  const delivery=hasDelivery?latestWeekdayOnOrBefore(last,deliveryDay):null;
+  const order=(delivery && hasOrder)?latestWeekdayBefore(delivery,orderDay):null;
+  return {last,delivery,order,deliveryDay,orderDay};
+}
+
+function isMaxDailyUnlimited(){
+  return $('maxDailyUnlimitedBtn')?.getAttribute('aria-pressed')==='true';
+}
+function applyMaxDailyUnlimited(unlimited){
+  const btn=$('maxDailyUnlimitedBtn');
+  const input=$('maxDaily');
+  if(!btn || !input) return;
+  const on=!!unlimited;
+  btn.setAttribute('aria-pressed',on?'true':'false');
+  btn.classList.toggle('active',on);
+  btn.closest('.limit-control')?.classList.toggle('is-unlimited',on);
+  input.disabled=on;
+}
+
+function evaluate(days){
+  const minOrder=Number($('minOrder').value||0);
+  const maxDailyRaw=$('maxDaily').value;
+  const hasMaxDaily=maxDailyRaw!=='' && Number.isFinite(Number(maxDailyRaw));
+  const maxDaily=hasMaxDaily?Number(maxDailyRaw):Infinity;
+  const maxDailyUnlimited=isMaxDailyUnlimited() || !hasMaxDaily;
+  let o=topUpToMinimum(baseOrder(days),minOrder);
+  o.daily=o.total/days;
+  o.leftoverG=o.rows.reduce((s,r)=>s+r.leftover,0);
+  o.leftoverValue=o.rows.reduce((s,r)=>s+(r.leftover/r.p.unitG)*r.p.price,0);
+  o.ok=o.total>=minOrder && (maxDailyUnlimited || o.daily<=maxDaily);
+  return o;
+}
+function pickBest(){
+  if($('mode').value==='fixed') return [evaluate(Math.max(1,Number($('fixedDays').value)||20))];
+  const lo=Math.max(1,Number($('minDays').value)||1);
+  const hi=Math.max(lo,Number($('maxDays').value)||lo);
+  const arr=[];
+  for(let d=lo;d<=hi;d++) arr.push(evaluate(d));
+  const feasible=arr.filter(x=>x.ok);
+  const sorted=(feasible.length?feasible:arr).sort((a,b)=>
+    a.leftoverG-b.leftoverG || a.leftoverValue-b.leftoverValue || a.daily-b.daily || a.total-b.total
+  );
+  return [sorted[0], ...arr.filter(x=>x!==sorted[0]).sort((a,b)=>a.days-b.days)];
+}
+function renderResult(){
+  const results=pickBest(), best=results[0], sched=scheduleFor(best.days);
+  const maxDailyRaw=$('maxDaily').value;
+  const hasMaxDaily=maxDailyRaw!=='' && Number.isFinite(Number(maxDailyRaw));
+  const maxDaily=hasMaxDaily?Number(maxDailyRaw):Infinity;
+  const maxDailyUnlimited=isMaxDailyUnlimited() || !hasMaxDaily;
+  let html=`<div class="card best">
+    <div class="result-title"><h2>⭐ 建議：${best.days} 日份量</h2><span class="pill">${best.ok?'符合設定':'未符合設定'}</span></div>
+    <div class="kpis">
+      <div class="kpi"><span>總價</span><b>${money(best.total)}</b></div>
+      <div class="kpi"><span>每日成本</span><b class="${maxDailyUnlimited || best.daily<=maxDaily?'good':'bad'}">${money(best.daily)}</b></div>
+      <div class="kpi"><span>剩貨</span><b>${Math.round(best.leftoverG)}g</b></div>
+      <div class="kpi"><span>食到</span><b>${fdate(sched.last)}</b></div>
+    </div>
+    <hr>
+    <div class="grid">
+      <div><div class="note">最遲落單</div><b>${sched.order?`${fdate(sched.order)}（${weekdayName(sched.orderDay)}）`:'未設定'}</b></div>
+      <div><div class="note">收貨日期</div><b>${sched.delivery?`${fdate(sched.delivery)}（${weekdayName(sched.deliveryDay)}）`:'未設定'}</b></div>
+    </div>
+    <hr>
+    <div class="table-wrap"><table><thead><tr><th>食材</th><th>扣剩貨</th><th>需要</th><th>購買</th><th>價錢</th><th>剩餘</th></tr></thead><tbody>
+    ${best.rows.map(r=>`<tr>
+      <td><b>${r.p.name}</b><br><span class="note">${r.p.unitLabel}</span></td>
+      <td>${Math.round(r.stock)}g</td><td>${Math.round(r.need)}g</td>
+      <td>${r.packs} × ${r.p.unitLabel}</td><td>$${r.cost}</td><td>${Math.round(r.leftover)}g</td>
+    </tr>`).join('')}
+    </tbody></table></div>
+    <div class="copy-order-action"><button type="button" class="btn secondary" id="copyOrderTextBtn">複製落單文字</button><span class="copy-order-status" id="copyOrderStatus" aria-live="polite"></span></div>
+    ${best.topups?.length?`<div class="note" style="margin-top:10px">為達最低 $${$('minOrder').value} 送貨，已自動加單：${best.topups.map(x=>`${x.name} +${x.packs}包`).join('、')}。</div>`:''}
+  </div>`;
+
+  if($('mode').value==='auto'){
+    const all=results.slice(1);
+    const candidates=[best, ...all.filter(x=>x.ok).sort((a,b)=>a.leftoverG-b.leftoverG).slice(0,5)].filter((v,i,a)=>a.findIndex(x=>x.days===v.days)===i);
+    html+=`<div class="card"><h2><span class="step">✦</span> 日數比較</h2><div class="table-wrap"><table><thead><tr><th>日數</th><th>Order</th><th>$/日</th><th>剩貨</th><th></th></tr></thead><tbody>
+    ${candidates.map((x,i)=>`<tr><td><b>${x.days}日</b></td><td>${money(x.total)}</td><td>${money(x.daily)}</td><td>${Math.round(x.leftoverG)}g</td><td>${i===0?'⭐ 最佳':''}</td></tr>`).join('')}
+    </tbody></table></div></div>`;
+  }
+  $('results').innerHTML=html;
+  const copyOrderBtn=$('copyOrderTextBtn');
+  if(copyOrderBtn){
+    copyOrderBtn.addEventListener('click',async()=>{
+      const orderText=buildOrderText(best);
+      const status=$('copyOrderStatus');
+      if(!orderText){
+        status.textContent='目前沒有需要購買的食材';
+        return;
+      }
+      try{
+        if(navigator.clipboard && window.isSecureContext){
+          await navigator.clipboard.writeText(orderText);
+        }else{
+          const temp=document.createElement('textarea');
+          temp.value=orderText;
+          temp.setAttribute('readonly','');
+          temp.style.position='fixed';temp.style.opacity='0';temp.style.pointerEvents='none';
+          document.body.appendChild(temp);temp.select();
+          const copied=document.execCommand('copy');
+          temp.remove();
+          if(!copied) throw new Error('Clipboard copy failed');
+        }
+        status.textContent='已複製落單內容！';
+      }catch(error){
+        status.textContent='複製失敗，請再試一次';
+      }
+    });
+  }
+}
+function formatOrderNumber(value){
+  return Number(value.toFixed(2)).toString();
+}
+function formatOrderPurchase(row){
+  const label=String(row.p.unitLabel||'').trim();
+  const packs=Number(row.packs)||0;
+  const buyG=Number(row.buyG)||packs*(Number(row.p.unitG)||0);
+  if(packs<=0 || buyG<=0) return '';
+  if(/lb/i.test(label) && Math.abs(Number(row.p.unitG)-LB)<1){
+    return `${formatOrderNumber(buyG/LB)}lb`;
+  }
+  if(/^\s*\d+(?:\.\d+)?\s*g(?:\s*\/\s*包)?\s*$/i.test(label)){
+    return `${Math.round(buyG)}g`;
+  }
+  if(/kg/i.test(label) && Number.isFinite(Number(row.p.unitG))){
+    return `${formatOrderNumber(buyG/1000)}kg`;
+  }
+  const pieceMatch=label.match(/^(\d+(?:\.\d+)?)\s*粒$/);
+  if(pieceMatch) return `${formatOrderNumber(packs*Number(pieceMatch[1]))}粒`;
+  return `${packs} × ${label}`;
+}
+function buildOrderText(order){
+  const lines=order.rows.map(row=>{
+    const quantity=formatOrderPurchase(row);
+    return quantity?`${row.p.name}：${quantity}`:'';
+  }).filter(Boolean);
+  if(!lines.length) return '';
+  return `Hello 想落單\n\n${lines.join('\n')}\n\n都係正常切 thanks!`;
+}
+let pendingPriceChanges={};
+const ingredientCategories=['高脂肉','低脂肉','肌肉內臟','肝','第二內臟','骨'];
+const unitPresets=[
+  {label:'100g',g:100},{label:'300g',g:300},{label:'500g',g:500},
+  {label:'1kg',g:1000},{label:'2kg',g:2000},{label:'1lb',g:LB},
+  {label:'10粒',g:180},{label:'自訂單位',g:0}
+];
+const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function unitPresetFor(p){
+  return unitPresets.find(u=>u.label===p.unitLabel)?.label || '自訂單位';
+}
+let activeIngredientProductId=null;
+// Reordering is staged separately until the Price List Save button is pressed.
+// The committed products array remains the single source of truth for the calculator.
+let pendingProductOrderByCategory={};
+function productsInCategoryOrder(cat){
+  const categoryProducts=products.filter(p=>p.cat===cat);
+  const pendingIds=pendingProductOrderByCategory[cat];
+  if(!Array.isArray(pendingIds)) return categoryProducts;
+  const byId=new Map(categoryProducts.map(p=>[p.id,p]));
+  const ordered=pendingIds.map(id=>byId.get(id)).filter(Boolean);
+  const included=new Set(ordered.map(p=>p.id));
+  categoryProducts.forEach(p=>{if(!included.has(p.id)) ordered.push(p);});
+  return ordered;
+}
+function applyPendingProductOrders(){
+  Object.entries(pendingProductOrderByCategory).forEach(([cat,ids])=>{
+    const categoryProducts=products.filter(p=>p.cat===cat);
+    const byId=new Map(categoryProducts.map(p=>[p.id,p]));
+    const ordered=ids.map(id=>byId.get(id)).filter(Boolean);
+    const included=new Set(ordered.map(p=>p.id));
+    categoryProducts.forEach(p=>{if(!included.has(p.id)) ordered.push(p);});
+    let index=0;
+    products=products.map(p=>p.cat===cat?ordered[index++]:p);
+  });
+  pendingProductOrderByCategory={};
+}
+function renderPriceTables(){
+  const dotClass = cat => cat==='高脂肉'?'dot-hi':cat==='低脂肉'?'dot-lo':(cat==='骨'?'dot-bone':'dot-org');
+  $('priceTables').innerHTML=`<div class="price-list-toolbar"><div class="price-list-note">拖動左側圖示調整同一分類內的食材次序。</div></div>`+
+  ingredientCategories.map(cat=>{
+    const list=productsInCategoryOrder(cat);
+    return `<div class="price-category-block" data-category="${cat}">
+      <div class="price-category-title"><h3><span class="category-dot ${dotClass(cat)}"></span>${cat==='骨'?'生肉骨':cat==='肌肉內臟'?'心':cat}</h3></div>
+      <div class="ingredient-list" data-list-category="${cat}">
+        <div class="ingredient-list-head"><span></span><span>名稱</span><span>單位</span><span>價錢</span><span></span></div>
+        ${list.map(p=>`<div class="ingredient-swipe-wrap" data-product-row="${escapeHTML(p.id)}">
+          <div class="ingredient-row">
+            <button type="button" class="drag-handle" data-drag-id="${escapeHTML(p.id)}" aria-label="拖動調整${escapeHTML(p.name)}次序"><span></span><span></span><span></span><span></span><span></span><span></span></button>
+            <div class="ingredient-row-name">${escapeHTML(p.name)}</div>
+            <div class="ingredient-row-unit">${escapeHTML(p.unitLabel)}</div>
+            <div class="ingredient-row-price"><span>$</span><input data-price="${escapeHTML(p.id)}" type="number" min="0" step="0.01" value="${Number(p.price)||0}" aria-label="${escapeHTML(p.name)} 價錢"></div>
+            <button type="button" class="ingredient-delete-icon" data-delete-product="${escapeHTML(p.id)}" aria-label="刪除${escapeHTML(p.name)}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5"/></svg>
+            </button>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('')+`
+  <div class="ingredient-modal-backdrop" id="ingredientModal" hidden>
+    <section class="ingredient-modal" role="dialog" aria-modal="true" aria-labelledby="ingredientModalTitle">
+      <div class="ingredient-modal-header"><h3 id="ingredientModalTitle">新增食材</h3><button type="button" class="ingredient-modal-close" id="ingredientModalClose" aria-label="關閉">×</button></div>
+      <div class="ingredient-form">
+        <label>類別<select id="ingredientCategory">${ingredientCategories.map(c=>`<option value="${c}">${c==='骨'?'生肉骨':c==='肌肉內臟'?'心':c}</option>`).join('')}</select></label>
+        <label>名稱<input id="ingredientName" type="text" placeholder="請輸入食材名稱" autocomplete="off"></label>
+        <label>單位<select id="ingredientUnit">
+          <option value="100g|100">100g</option><option value="300g|300">300g</option><option value="500g|500">500g</option><option value="1kg|1000">1kg</option><option value="2kg|2000">2kg</option><option value="1lb|453.592">1lb</option><option value="10粒|180">10粒</option><option value="custom|0">自訂單位</option>
+        </select></label>
+        <div class="ingredient-custom-unit" id="ingredientCustomUnitWrap" hidden>
+          <label>自訂單位名稱<input id="ingredientCustomUnit" type="text" placeholder="例如：1包"></label>
+          <label>每單位重量 (g)<input id="ingredientUnitWeight" type="number" min="0.01" step="any" placeholder="例如：250"></label>
+        </div>
+        <label>價錢 ($)<input id="ingredientPrice" type="number" min="0" step="0.01" placeholder="請輸入價錢"></label>
+      </div>
+      <div class="ingredient-modal-actions"><button type="button" class="btn btn-secondary" id="ingredientCancel">取消</button><button type="button" class="btn" id="ingredientSave">儲存</button></div>
+    </section>
+  </div>`;
+
+  document.querySelectorAll('[data-price]').forEach(el=>el.addEventListener('input',()=>{
+    pendingPriceChanges[el.dataset.price]=el.value;
+    $('savePricesBtn').disabled=false;
+  }));
+
+  $('addIngredientBtn').onclick=openIngredientModal;
+  $('ingredientModalClose').addEventListener('click',closeIngredientModal);
+  $('ingredientCancel').addEventListener('click',closeIngredientModal);
+  $('ingredientModal').addEventListener('click',e=>{if(e.target.id==='ingredientModal')closeIngredientModal();});
+  $('ingredientModal').querySelector('.ingredient-modal').addEventListener('scroll',()=>closeAllChoiceMenus(),{passive:true});
+  $('ingredientUnit').addEventListener('change',()=>{
+    $('ingredientCustomUnitWrap').hidden=$('ingredientUnit').value!=='custom|0';
+  });
+  $('ingredientSave').addEventListener('click',()=>{
+    const cat=$('ingredientCategory').value,name=$('ingredientName').value.trim(),priceText=$('ingredientPrice').value;
+    if(!name){alert('請輸入食材名稱。');$('ingredientName').focus();return;}
+    if(priceText===''||!Number.isFinite(Number(priceText))||Number(priceText)<0){alert('請輸入有效價錢。');$('ingredientPrice').focus();return;}
+    let unitLabel,unitG;const unit=$('ingredientUnit').value;
+    if(unit==='custom|0'){
+      unitLabel=$('ingredientCustomUnit').value.trim();unitG=Number($('ingredientUnitWeight').value);
+      if(!unitLabel||!Number.isFinite(unitG)||unitG<=0){alert('請填寫自訂單位及每單位重量。');return;}
+    }else{const parts=unit.split('|');unitLabel=parts[0];unitG=Number(parts[1]);}
+    products.push({id:'custom_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7),name,cat,unitLabel,unitG,price:Number(priceText)});
+    closeIngredientModal();populate();
+    setActionState('savePricesBtn',true);
+  });
+
+  $('priceTables').querySelectorAll('[data-delete-product]').forEach(btn=>btn.addEventListener('click',()=>{
+    const product=pById(btn.dataset.deleteProduct);if(!product)return;
+    if(!confirm(`確定刪除「${product.name}」？`))return;
+    products=products.filter(x=>x.id!==product.id);delete pendingPriceChanges[product.id];
+    populate();setActionState('savePricesBtn',true);
+  }));
+
+  // Smooth live reordering with a floating preview and animated row movement.
+  $('priceTables').querySelectorAll('[data-drag-id]').forEach(handle=>{
+    handle.addEventListener('pointerdown',e=>{
+      if(e.button!==undefined && e.button!==0)return;
+      const sourceRow=handle.closest('[data-product-row]');
+      const source=pById(handle.dataset.dragId);
+      if(!sourceRow||!source)return;
+      e.preventDefault();
+      const startX=e.clientX,startY=e.clientY;
+      let dragging=false,ghost=null,raf=0,lastX=startX,lastY=startY;
+      const categoryList=sourceRow.closest('[data-list-category]');
+      const originalRect=sourceRow.getBoundingClientRect();
+
+      const animateLayout=container=>{
+        const before=new Map([...container.querySelectorAll('[data-product-row]')].map(row=>[row.dataset.productRow,row.getBoundingClientRect()]));
+        return ()=>{
+          const rows=[...container.querySelectorAll('[data-product-row]')];
+          rows.forEach(row=>{
+            const old=before.get(row.dataset.productRow);if(!old)return;
+            const now=row.getBoundingClientRect(),dx=old.left-now.left,dy=old.top-now.top;
+            if(dx||dy){
+              row.style.transition='none';
+              row.style.transform=`translate(${dx}px,${dy}px)`;
+              requestAnimationFrame(()=>{
+                row.style.transition='transform 190ms cubic-bezier(.2,.75,.25,1)';
+                row.style.transform='';
+                row.addEventListener('transitionend',()=>{row.style.transition='';},{once:true});
+              });
+            }
+          });
+        };
+      };
+      const beginDrag=()=>{
+        dragging=true;
+        handle.classList.add('dragging');
+        sourceRow.classList.add('ingredient-drag-source');
+        ghost=sourceRow.cloneNode(true);
+        ghost.classList.add('ingredient-drag-ghost');
+        ghost.style.width=originalRect.width+'px';
+        ghost.style.height=originalRect.height+'px';
+        ghost.style.left=originalRect.left+'px';
+        ghost.style.top=originalRect.top+'px';
+        document.body.appendChild(ghost);
+        document.body.classList.add('ingredient-reordering');
+      };
+      const move=e=>{
+        lastX=e.clientX;lastY=e.clientY;
+        if(!dragging && Math.hypot(lastX-startX,lastY-startY)<5)return;
+        if(!dragging)beginDrag();
+        if(ghost){
+          ghost.style.transform=`translate3d(${lastX-startX}px,${lastY-startY}px,0) scale(1.025)`;
+        }
+        if(raf)return;
+        raf=requestAnimationFrame(()=>{
+          raf=0;
+          const hit=document.elementFromPoint(lastX,lastY);
+          const targetRow=hit?.closest('[data-product-row]');
+          if(!targetRow||targetRow===sourceRow||targetRow.closest('[data-list-category]')!==categoryList)return;
+          const rect=targetRow.getBoundingClientRect();
+          const insertAfter=lastY>rect.top+rect.height/2;
+          const finish=animateLayout(categoryList);
+          if(insertAfter){
+            if(targetRow.nextElementSibling!==sourceRow)targetRow.after(sourceRow);
+          }else{
+            if(targetRow.previousElementSibling!==sourceRow)targetRow.before(sourceRow);
+          }
+          finish();
+        });
+      };
+      const cleanup=()=>{
+        document.removeEventListener('pointermove',move,true);
+        document.removeEventListener('pointerup',up,true);
+        document.removeEventListener('pointercancel',cancel,true);
+        if(raf)cancelAnimationFrame(raf);
+        handle.classList.remove('dragging');
+        sourceRow.classList.remove('ingredient-drag-source');
+        if(ghost)ghost.remove();
+        document.body.classList.remove('ingredient-reordering');
+      };
+      const up=()=>{
+        cleanup();
+        if(!dragging)return;
+        const orderedIds=[...categoryList.querySelectorAll('[data-product-row]')].map(row=>row.dataset.productRow);
+        pendingProductOrderByCategory[source.cat]=orderedIds;
+        renderPriceTables();
+        setActionState('savePricesBtn',true);
+      };
+      const cancel=()=>{
+        cleanup();
+        if(dragging) renderPriceTables();
+      };
+      document.addEventListener('pointermove',move,{capture:true,passive:false});
+      document.addEventListener('pointerup',up,true);
+      document.addEventListener('pointercancel',cancel,true);
+    });
+  });
+  syncFixedAction();
+}
+function lockPageForIngredientModal(){
+  // Compensate for the desktop scrollbar removed by overflow:hidden, preserving page width.
+  const scrollbarWidth=Math.max(0,window.innerWidth-document.documentElement.clientWidth);
+  document.body.dataset.modalPreviousPaddingRight=document.body.style.paddingRight||'';
+  if(scrollbarWidth>0) document.body.style.paddingRight=scrollbarWidth+'px';
+  document.body.classList.add('modal-open');
+}
+function unlockPageForIngredientModal(){
+  document.body.classList.remove('modal-open');
+  document.body.style.paddingRight=document.body.dataset.modalPreviousPaddingRight||'';
+  delete document.body.dataset.modalPreviousPaddingRight;
+}
+function openIngredientModal(){
+  const modal=$('ingredientModal');
+  $('ingredientCategory').value=ingredientCategories[0];
+  $('ingredientName').value='';$('ingredientPrice').value='';
+  $('ingredientUnit').value='100g|100';$('ingredientCustomUnit').value='';$('ingredientUnitWeight').value='';
+  $('ingredientCustomUnitWrap').hidden=true;
+  $('ingredientCustomUnit').closest('label').hidden=false;
+  $('ingredientUnitWeight').closest('label').firstChild.textContent='每單位重量 (g)';
+  syncChoiceMenu($('ingredientCategory'));
+  syncChoiceMenu($('ingredientUnit'));
+  lockPageForIngredientModal();
+  modal.hidden=false;
+  setTimeout(()=>$('ingredientName').focus({preventScroll:true}),30);
+}
+function closeIngredientModal(){
+  $('ingredientModal').hidden=true;
+  unlockPageForIngredientModal();
+}
+function initRecipe(){
+   var CATS = [['3 個月大幼貓',10],['4 個月大幼貓',8],['5 個月大幼貓',7],['6 個月大幼貓',7],['7 個月大幼貓',6],['8 個月大幼貓',5],['9 個月大幼貓',5],['10 個月大幼貓',4],['11 個月大幼貓',4],['12 個月大幼貓',4],['肥胖貓',3],['活動度低結紮成貓',3],['活動度中結紮成貓／高齡貓',4],['未結紮成貓',4],['懷孕母貓',5],['哺乳母貓',6]];
+  function derFactor(i){ return i < 10 ? 2.5 : [1,1.2,1.2,1.4,1.6,2][i-10]; }
+  var NRC_KIT = [56.3,0.1,2.1,22.5,1.4,0.025,250,1.40,9.4,1.4,1,10,0.625,5.6,2.0,1.8,100,350,1,20,18.5,2.1,450,75,1.2];
+  var NRC_ADU = [50,0.1,0.85,22.5,1.4,0.025,250,1.75,10,1.4,1,10,0.625,5.6,0.72,0.64,100,170,1.3,20,18.5,1.2,350,75,1.2];
+  var TOP_KIT = [82.5,13.8,20000,188,2250];
+  var TOP_ADU = [82.5,13.8,25000,188,2250];
+  var SUPPS = [
+    {k:'D', name:'補維他命 D', nutrient:'vitD', rec:'nutrient', dp:1, items:[
+      {id:'s39', name:'蛋黃', note:'每顆 17 克', unit:'顆',
+       per:{kcal:49, water:9, protein:2.6, lysine:197.8, fat:4.6, la:0.000038, epa:42, vitA:82.71, vitD:0.92, vitE:0.8,
+            b1:0.04, b2:0.1, b3:0.05, b6:0.1, b12:0.05, ca:0.0268, p:0.0968, mg:1.8, na:9.6, k:0.021, fe:0.9, zn:0.6, cu:0.23, se:9.49}}
+    ]},
+    {k:'Ca', name:'補鈣', nutrient:'ca', rec:'caRatio', dp:1, items:[
+      {id:'s40', name:'蛋殼粉', unit:'g', per:{ca:1/3}},
+      {id:'s41', name:'Now Bone Meal', note:'骨粉', unit:'g', per:{ca:0.3, p:0.12, mg:2.9}},
+      {id:'s42', name:'Now Calcium Carbonate', note:'碳酸鈣粉，每 1.7 g 含 0.6 g 鈣', unit:'g', per:{ca:0.6/1.7}}
+    ]},
+    {k:'I', name:'補碘', nutrient:'i', rec:'nutrient', dp:1, items:[
+      {id:'s53', name:'Now Kelp', note:'海藻膠囊，每顆 325 mcg 碘', unit:'顆', per:{i:325}},
+      {id:'s44', name:'Starwest Kelp Powder', note:'海藻粉', unit:'g', per:{i:700}},
+      {id:'s45', name:'MORTON® LITE SALT', note:'莫頓淡鹽', unit:'g', per:{i:43, na:207, k:0.25}},
+      {id:'s46', name:'台鹽減鈉含碘鹽', unit:'g', per:{i:20, na:204, k:0.235}}
+    ]},
+    {k:'B1', name:'補維他命 B1', nutrient:'b1', rec:'nutrient', dp:1, items:[
+      {id:'s47', name:'Now Nutritional Yeast Powder', note:'營養酵母粉', unit:'g', per:{b1:0.6, b2:0.6, b3:3.5, b6:0.7, b12:1.5}}
+    ]},
+    {k:'E', name:'補維他命 E', nutrient:'vitE', rec:'nutrient', dp:2, items:[
+      {id:'s48', name:'Now E-Oil', unit:'滴', per:{vitE:22}},
+      {id:'s49', name:'Now Dry E-400', unit:'顆', per:{vitE:268}}
+    ]},
+    {k:'O3', name:'補 omega-3', nutrient:'epa', rec:'omega', dp:1, items:[
+      {id:'s50', name:'Solgar 魚油膠囊', unit:'顆', per:{epa:260}},
+      {id:'s51', name:'Now Omega-3 Mini Gels', unit:'顆', per:{epa:300}}
+    ]},
+    {k:'TM', name:'補微量礦物質', nutrient:null, rec:null, dp:1, items:[
+      // 鉻 100 mcg、硼 0.7 mg 不在營養表內，不列入計算
+      {id:'s54', name:'Thorne', note:'每顆鋅 15 mg、硒 100 mcg、錳 2.5 mg、鉻 100 mcg、硼 0.7 mg', unit:'顆', per:{zn:15, se:100, mn:2.5}}
+    ]}
+  ];
+  // 營養表代號 → 單位（從 ROWS 取）
+  var UNIT = {};
+  // 標示卡營養素名稱 → 營養表代號
+  var NUT = {protein:'E16', taurine:'E17', lysine:'E18', fat:'E19', la:'E20', epa:'E21', vitA:'E24', vitD:'E25', vitE:'E26',
+    b1:'E29', b2:'E30', b3:'E31', b6:'E33', b12:'E36', ca:'E39', p:'E40', mg:'E42', na:'E43', k:'E44',
+    fe:'E47', zn:'E48', cu:'E49', i:'E50', se:'E51', mn:'E52'};
+  // 營養素表：[代號, 名稱, 單位, NRC 索引, 是否 /1000, 上限索引, 是否常需調整]
+  var ROWS = [
+    {g:'蛋白質與脂肪'},
+    ['E16','蛋白質','g',0,1],
+    ['E17','牛磺酸','mg',1,0],
+    ['E18','離胺酸','mg',2,0],
+    ['E19','脂肪','g',3,1,0],
+    ['E20','亞麻油酸','g',4,1,1],
+    ['E21','EPA＋DHA','mg',5,0,null,1],
+    ['E22','omega 6：3','',-1,0,null,1],
+    {g:'脂溶性維生素', note:'可以用一週來平衡'},
+    ['E24','維他命 A','RE',6,1,2],
+    ['E25','維他命 D','mcg',7,1,3,1],
+    ['E26','維他命 E','mg',8,1,null,1],
+    {g:'水溶性維生素', note:'每天都需要，生食含量豐富'},
+    ['E29','維他命 B1','mg',9,1,null,1],
+    ['E30','維他命 B2','mg',10,1],
+    ['E31','維他命 B3','mg',11,1],
+    ['E33','維他命 B6','mg',12,1],
+    ['E36','維他命 B12','mcg',13,1],
+    {g:'巨量礦物質'},
+    ['E39','鈣','g',14,1,null,1],
+    ['E40','磷','g',15,1,null,1],
+    ['E41','鈣磷比','',-2,0,null,1],
+    ['E42','鎂','mg',16,1],
+    ['E43','鈉','mg',17,1],
+    ['E44','鉀','g',18,1],
+    {g:'微量礦物質'},
+    ['E47','鐵','mg',19,1],
+    ['E48','鋅','mg',20,1],
+    ['E49','銅','mg',21,1],
+    ['E50','碘','mcg',22,1,4,1],
+    ['E51','硒','mcg',23,1],
+    ['E52','錳','mg',24,1]
+  ];
+const per100={"kcal": [87.04, 152.0, 90.0, 173.0, 105.0], "water": [45.568, 71.6, 75.5, 71.0, 73.9], "E16": [15.1, 18.0, 24.2, 13.3, 18.8], "E17": [0.0, 33.7, 15.9, 117.9, 110.0], "E18": [1490.0, 1602.0, 1970.0, 926.0, 1155.0], "E19": [9.46, 10.5, 0.6, 14.8, 3.5], "E20": [1.0688, 2.447, 0.134, 2.716, 0.59], "E21": [64.0, 46.0, 16.0, 13.0, 192.0], "E24": [28.032, 26.1, 6.0, 57.0, 40144.2], "E25": [0.0, 0.0, 0.0, 0.0, 0.0], "E26": [0.0, 1.81, 0.25, 0.24, 0.69], "E29": [0.03456, 0.12, 0.12, 0.18, 0.4], "E30": [0.14592, 0.2, 0.09, 1.46, 2.37], "E31": [2.6368, 4.1, 9.86, 4.41, 7.9], "E33": [0.1856, 0.33, 0.96, 0.14, 0.18], "E36": [0.2048, 0.4, 0.13, 0.4, 29.78], "E39": [1.15, 0.01, 0.003, 0.004, 0.004], "E40": [0.7, 0.143, 0.207, 0.115, 0.17], "E42": [40.0, 17.0, 29.0, 15.0, 18.0], "E43": [95.0, 68.0, 58.0, 0.0, 93.0], "E44": [0.21, 0.213, 0.351, 0.212, 0.278], "E47": [0.02, 1.7, 0.5, 4.4, 3.0], "E48": [0.03, 1.9, 0.8, 2.1, 3.7], "E49": [0.0, 0.054, 0.037, 0.346, 0.492], "E50": [0, 0, 0, 0, 0], "E51": [8.64, 18.0, 22.8, 4.3, 54.6], "E52": [0.0224, 0.016, 0.011, 0.089, 0.255]};
+
+ const kidney={kcal:99,water:77.9,E16:17.4,E19:3.09,E20:.292,E24:419,E25:1.1,E26:.22,E29:.357,E30:2.84,E31:8.03,E33:.665,E36:27.5,E39:.013,E40:.257,E42:17,E43:182,E44:.262,E47:4.6,E48:1.92,E49:.426,E51:141,E52:.142};
+ const names=['雞頸','高脂肉','低脂肉','心','肝','第二內臟'], ids=names.map((_,i)=>'pcF'+i);
+ const display=x=>Number.isFinite(x)?String(+x.toFixed(2)):'—', precise=x=>Number.isFinite(x)?String(+x.toPrecision(4)):'—';
+ const put=(id,x)=>$(id).textContent=x, val=id=>Math.max(0,Number($(id).value)||0);
+ const field=(id,name,unit='g',note='')=>`<label class="pcLine pcEntry" id="row${id}"><span>${name}${note?'<small>'+note+'</small>':''}<small id="hint${id}"></small></span><span><input type="number" aria-label="${name}（${unit}）" id="${id}" min="0" step="any" inputmode="decimal" placeholder="0">${unit}</span></label>`;
+ $('pcFoods').innerHTML=field('pcTotal','每日生食總量')+ids.map((id,i)=>field(id,names[i])).join('');
+ $('pcSup').innerHTML=SUPPS.map(g=>`<details id="group${g.k}"><summary>${g.name}<small id="gap${g.k}"></small></summary>${g.items.map(it=>field(it.id,it.name,it.unit,it.note)).join('')}</details>`).join('');
+ const columns=`<div class="pcN head"><span>營養素<span class="compactStatus"> / 狀態</span></span><span>實際</span><span>建議</span><span>上限</span><em>狀態</em></div>`;
+ $('pcTable').innerHTML=columns+ROWS.map(row=>row.g?
+  `<h3><span>${row.g}</span><small></small></h3>`:
+  `<div class="pcN"><span>${row[1]} <small>${row[2]}</small></span><b id="actual${row[0]}"></b><span id="target${row[0]}"></span><span id="top${row[0]}"></span><em id="status${row[0]}"></em></div>`).join('');
+ const nav=document.querySelector('.tabs');
+ new ResizeObserver(()=> $('pcTable').style.setProperty('--nav-height',nav.offsetHeight+'px')).observe(nav);
+ function badge(id,tone,label){
+  const el=$(id);
+  el.className='pcBadge '+tone;
+  el.textContent=({ok:'✓ ',low:'↓ ',high:'↑ ',check:'! ',neutral:''}[tone])+label;
+ }
+ function filterRows(){
+  const only=$('pcFilter').getAttribute('aria-pressed')==='true';
+  $('pcFilter').textContent=only?'顯示全部':'只睇需留意';
+  let count=0;
+  for(const node of [...$('pcTable').children].reverse()){
+   if(node.classList.contains('head'))continue;
+   if(node.tagName==='H3'){
+    node.hidden=only&&!count;
+    node.querySelector('small').textContent=count?count+' 項需留意':'✓ 全部符合';
+    count=0;
+   }else{
+    const ok=node.querySelector('em').classList.contains('ok');
+    node.hidden=only&&ok;
+    if(!ok)count++;
+   }
+  }
+ }
+ $('pcFilter').onclick=()=>{
+  $('pcFilter').setAttribute('aria-pressed',String($('pcFilter').getAttribute('aria-pressed')!=='true'));
+  filterRows();
+ };
+ let adult,bone,rec,der,water,ratio,ready=false;
+ const profileIds=['portionAgeYears','portionAgeMonths','portionWeight','portionDiet','portionNeutered','portionActive'];
+ function profile(){
+  const [y,m,w,d,n,a]=profileIds.map(id=>$(id).value), age=12*Number(y)+Number(m);
+  ready=false; $('portionResults').hidden=true; setActionState('portionCalcBtn',false);
+  put('pcNotice','');
+  if(!profileIds.slice(0,3).every(id=>$(id).validity.valid))return put('pcNotice','請檢查歲數、月份（0–11）同體重。');
+  if((y||m)&&age<3)return put('pcNotice','CATRAWS 份量資料由 3 個月開始。');
+  if(!age||!+w||!d||!n||!a)return;
+  adult=age>12; bone=d==='withBones';
+  const idx=adult?(n==='no'?13:a==='no'?11:12):age-3;
+  rec=+w*CATS[idx][1]*10; der=70*Math.pow(+w,.75)*derFactor(idx); water=w*50;
+  ratio=adult?[.06,.45,.29,.1,.05,.05]:[.1,.4,.3,.1,.05,.05];
+  if(!bone){ratio[0]=0; ratio[1]=.8*ratio[1]/(ratio[1]+ratio[2]); ratio[2]=.8-ratio[1]}
+  $('rowpcF0').hidden=!bone;
+  $('groupCa').open=!bone;
+  $('pcHero').innerHTML=[['建議食量',rec,'g / 日'],['熱量需求',der,'kcal / 日'],['總需水量',water,'ml / 日']].map(([k,v,u])=>`<div><span>${k}</span><b>${display(+v.toFixed(1))}</b><span>${u}</span></div>`).join('');
+  put('hintpcTotal',(adult?'成貓':'幼貓')+' · 體重 '+CATS[idx][1]+'%'+(adult&&a==='yes'&&n==='yes'?'（高活動量沿用中活動量估算）':''));
+  $('portionResults').hidden=false;ready=true; reset();
+ }
+ function reset(){ $('pcTotal').value=display(rec); distribute() }
+ function distribute(){
+  const total=val('pcTotal'), grams=ratio.map(x=>Math.round(total*x*100));
+  grams[0]=Math.round(total*ratio[0]*100/.36);
+  grams[1]=Math.max(0,Math.round(total*100)-grams.reduce((s,v,i)=>s+(i===1?0:v),0));
+  ids.forEach((id,i)=>$(id).value=grams[i]/100);update()
+ }
+ function update(){
+  if(!ready)return;
+  const grams=ids.map(val), total=grams.reduce((a,b)=>a+b,0), meat=grams[0]*.64;
+  const valid=total>0&&[...$('portionResults').querySelectorAll('input')].every(x=>x.validity.valid)&&Math.abs(total-val('pcTotal'))<.0051;
+  setActionState('portionCalcBtn',valid);
+  ids.forEach((id,i)=>{
+   let pct=display(ratio[i]*100)+'%';
+   put('hint'+id,i===0?'純骨 '+display(grams[0]*.36)+' g（目標 '+pct+'）\n附肉 '+display(meat)+' g':i===1&&bone?'連附肉共 '+display(meat+grams[1])+' g · 目標 '+pct:'目標 '+pct+(i===5?' · 按牛腎估算':''));
+  });
+  const E={};
+  for(const [k,values] of Object.entries(per100)) E[k]=(values.reduce((s,v,i)=>s+v*grams[i],0)+(kidney[k]||0)*grams[5])/100;
+  for(const g of SUPPS)for(const it of g.items)for(const [k,v] of Object.entries(it.per))E[NUT[k]||k]+=val(it.id)*v;
+  E.E22=E.E20*1000/E.E21; E.E41=E.E39/E.E40;
+  put('pcEnergy','實際熱量 '+display(E.kcal)+' / '+display(der)+' kcal　·　食物水分 '+display(E.water)+' ml　·　尚需水分約 '+display(Math.max(0,water-E.water))+' ml');
+  const N=adult?NRC_ADU:NRC_KIT,T=adult?TOP_ADU:TOP_KIT,B={},issues=[];
+  for(const row of ROWS){
+   if(row.g)continue;
+   const [k,name,unit,i,scale,j]=row,x=E[k], range=i<0, lo=range?(k==='E22'?5:1):N[i]*E.kcal/(scale?1000:1), hi=range?(k==='E22'?10:adult?2:1.5):j==null?Infinity:T[j]*E.kcal/1000;
+   B[k]=lo;
+   const state=!total||!Number.isFinite(x)?'未能計算':x<lo?(range?'偏低':'差 '+precise(lo-x)+' '+unit):x>hi?(range?'偏高':'超上限'):'符合';
+   if(state!=='符合')issues.push(name);
+   put('actual'+k,total?precise(x):'—');put('target'+k,!total?'—':range?lo+'–'+hi:precise(lo));put('top'+k,range||!total?'—':precise(hi));
+   badge('status'+k,state==='符合'?'ok':state==='未能計算'?'neutral':x>hi?'high':'low',state.replace('差 ','尚欠 '));
+  }
+  put('pcCount',!total?'請填入食材':issues.length?issues.length+' / '+Object.keys(B).length+' 項需留意':'✓ 全部符合參考值');
+  $('pcFilter').hidden=!total||!issues.length;
+  if($('pcFilter').hidden)$('pcFilter').setAttribute('aria-pressed','false');
+  filterRows();
+  const flags=[];
+  if(grams[4]>total*.1)flags.push('肝超過總量 10%');
+  if(E.E39<B.E39)flags.push('鈣不足');
+  if(E.E40<B.E40)flags.push('磷不足');
+  if(!(E.E41>=1&&E.E41<=(adult?2:1.5)))flags.push('鈣磷比未達標');
+  $('pcWarn').className=flags.length||!valid?'issue':'good';
+  put('pcWarn',!valid?'請輸入有效克數，總量須大於零。':(flags.length?flags.join('、')+'。 ':'')+'鈣 '+precise(E.E39)+' / '+precise(B.E39)+' g　磷 '+precise(E.E40)+' / '+precise(B.E40)+' g　鈣磷比 '+precise(E.E41));
+  for(const g of SUPPS){
+   const k=NUT[g.nutrient],gap=g.rec==='caRatio'?1.2*E.E40-E.E39:g.rec==='omega'?E.E20*1000/6-E.E21:k?B[k]-E[k]:null;
+   const unit=ROWS.find(row=>row[0]===k)?.[2]||'';
+   const id='gap'+g.k, status=k?$('status'+k):null;
+   const ratioStatus=g.k==='Ca'?$('statusE41'):g.k==='O3'?$('statusE22'):null;
+   if(!total||gap==null)badge(id,'neutral',total?'按標籤輸入':'—');
+   else if(status.classList.contains('high'))badge(id,'high','超出上限');
+   else if(g.k==='Ca'&&E.E41>(adult?2:1.5))badge(id,'high','鈣磷比偏高');
+   else if(g.k==='O3'&&E.E22<5)badge(id,'check','比例偏低');
+   else if(gap>0)badge(id,'low','尚欠 '+precise(gap)+' '+unit);
+   else if(ratioStatus&&(!ratioStatus.classList.contains('ok')||!status.classList.contains('ok')||(g.k==='Ca'&&E.E40<B.E40)))badge(id,'check',g.k==='Ca'?'核對鈣、磷':'核對比例');
+   else badge(id,'ok','已達目標');
+   for(const it of g.items){
+    const per=g.rec==='caRatio'?it.per.ca-1.2*(it.per.p||0):it.recPer??it.per[g.nutrient];
+    put('hint'+it.id,$(id).classList.contains('high')?'請核對用量':!total||!per||gap==null?'':g.k==='Ca'&&gap<=0?'已達目標比例或以上':gap>0?'估算可再加 '+precise(gap/per)+' '+it.unit:'毋須追加');
+   }
+  }
+ }
+ $('pcTotal').step='0.01';
+ ids.forEach(id=>{$(id).step='0.01';$(id).oninput=()=>{$('pcTotal').value=display(ids.reduce((s,id)=>s+val(id),0));update()}});
+ $('pcTotal').oninput=distribute;$('pcReset').onclick=reset;
+ $('pcSup').oninput=update;
+ profileIds.slice(3).forEach(id=>$(id).addEventListener('change',()=>syncChoiceMenu($(id))));
+ profileIds.forEach(id=>$(id).addEventListener($(id).tagName==='SELECT'?'change':'input',profile));
+ $('portionCalcBtn').onclick=()=>{
+  if(!ready||$('portionCalcBtn').disabled)return;
+  const [neck,high,low,heart,liver,second]=ids.map(val);
+  [high,low/2,low/2,heart,liver,second,neck].forEach((v,i)=>$(DAILY_PORTION_IDS[i]).value=+v.toFixed(3));
+  markSettingsDirty(); document.querySelector('.subtab[data-subtab="feeding"]').click();
+  $('gHigh').scrollIntoView({block:'center'});
+ };
+ profile();
+}
+
+function save(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify({
+    products,
+    minOrder:$('minOrder').value,maxDaily:$('maxDaily').value,maxDailyUnlimited:isMaxDailyUnlimited(),minDays:$('minDays').value,maxDays:$('maxDays').value,
+    deliveryWeekday:$('deliveryWeekday').value,orderWeekday:$('orderWeekday').value,
+    gHigh:$('gHigh').value,gLowA:$('gLowA').value,gLowB:$('gLowB').value,gHeart:$('gHeart').value,gLiver:$('gLiver').value,gSecond:$('gSecond').value,gBone:$('gBone').value,
+    portionAgeYears:$('portionAgeYears').value,portionAgeMonths:$('portionAgeMonths').value,portionWeight:$('portionWeight').value,
+    portionDiet:$('portionDiet').value,portionNeutered:$('portionNeutered').value,portionActive:$('portionActive').value
+  }));
+}
+function load(){
+  let x=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+
+  // First v25 visit: keep supplier/order settings from older versions,
+  // but deliberately do not import any cat-specific profile or feeding values.
+  if(!x){
+    const legacy=JSON.parse(localStorage.getItem(LEGACY_STORAGE_KEY)||'null');
+    if(legacy){
+      x={
+        products:legacy.products
+      };
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(x));
+    }
+  }
+
+  if(x?.products){
+    const defaults=products;
+    const defaultsById=new Map(defaults.map(p=>[p.id,p]));
+    const savedById=new Map(x.products.filter(p=>p && p.id).map(p=>[p.id,p]));
+    const defaultNames=new Set(defaults.map(p=>p.name.trim()));
+    // Keep saved prices, units, and ordering for existing IDs; canonical names/categories
+    // come from the current catalogue. Add any newly required defaults and retain
+    // user-created ingredients, while preventing name-duplicate copies of defaults.
+    const restored=x.products
+      .filter(saved=>saved && saved.id && !defaultsById.has(saved.id) && !defaultNames.has(String(saved.name||'').trim()))
+      .filter(saved=>ingredientCategories.includes(saved.cat));
+    const restoredDefaults=x.products
+      .filter(saved=>saved && defaultsById.has(saved.id))
+      .map(saved=>{
+        const base=defaultsById.get(saved.id);
+        return {...base,...saved,name:base.name,cat:base.cat};
+      });
+    const restoredDefaultIds=new Set(restoredDefaults.map(p=>p.id));
+    products=[
+      ...restoredDefaults,
+      ...defaults.filter(p=>!restoredDefaultIds.has(p.id)),
+      ...restored
+    ];
+  }
+  if(x){
+    $('minOrder').value=x.minOrder ?? '';
+    $('maxDaily').value=x.maxDaily ?? '';
+    applyMaxDailyUnlimited(x.maxDailyUnlimited===true);
+    $('minDays').value=x.minDays ?? '';
+    $('maxDays').value=x.maxDays ?? '';
+    $('deliveryWeekday').value=x.deliveryWeekday ?? '';
+    $('orderWeekday').value=x.orderWeekday ?? '';
+
+    $('gHigh').value=x.gHigh ?? '';
+    $('gLowA').value=x.gLowA ?? '';
+    $('gLowB').value=x.gLowB ?? '';
+    $('gHeart').value=x.gHeart ?? '';
+    $('gLiver').value=x.gLiver ?? '';
+    $('gSecond').value=x.gSecond ?? '';
+    $('gBone').value=x.gBone ?? '';
+
+    $('portionAgeYears').value=x.portionAgeYears ?? '';
+    $('portionAgeMonths').value=x.portionAgeMonths ?? '';
+    $('portionWeight').value=x.portionWeight ?? '';
+    $('portionDiet').value=x.portionDiet ?? '';
+    $('portionNeutered').value=x.portionNeutered ?? '';
+    $('portionActive').value=x.portionActive ?? '';
+  }else{
+    applyMaxDailyUnlimited(false);
+  }
+}
+
+
+function setActionState(buttonId,enabled){
+  const btn=$(buttonId);
+  if(btn) btn.disabled=!enabled;
+}
+
+const DAILY_PORTION_IDS=['gHigh','gLowA','gLowB','gHeart','gLiver','gSecond','gBone'];
+function hasDailyPortionFilled(){
+  return DAILY_PORTION_IDS.some(id=>{
+    const val=$(id)?.value.trim();
+    return val!=='' && Number.isFinite(Number(val)) && Number(val)>0;
+  });
+}
+function updateCalcButtonState(){
+  setActionState('calcBtn',hasDailyPortionFilled());
+}
+
+function markSettingsDirty(){
+  setActionState('saveBtn',true);
+  updateCalcButtonState();
+}
+function markOrderDirty(){
+  updateCalcButtonState();
+}
+
+
+function syncFixedAction(){
+  const dock=$('fixedActionDock');if(!dock)return;
+  const activeTab=document.querySelector('.tab.active')?.dataset.tab||'settings';
+  let activeId='saveBtn';
+  if(activeTab==='settings'){
+    activeId=document.querySelector('.subtab.active')?.dataset.subtab==='portion'?'portionCalcBtn':'saveBtn';
+  }else if(activeTab==='rawcalc'){activeId='calcBtn';}else if(activeTab==='prices'){activeId='savePricesBtn';}
+  ['saveBtn','calcBtn','portionCalcBtn','savePricesBtn'].forEach(id=>{
+    const button=$(id);if(!button)return;
+    if(button.parentElement!==dock)dock.appendChild(button);
+    button.hidden=id!==activeId;
+  });
+  updateCalcButtonState();
+}
+function initActionStates(){
+  setActionState('saveBtn',false);
+  updateCalcButtonState();
+  setActionState('portionCalcBtn',false);
+  setActionState('savePricesBtn',false);
+}
+
+/* 餵食設定：任何欄位有改動先可以儲存 */
+[
+  'gHigh','gLowA','gLowB','gHeart','gLiver','gSecond','gBone',
+  'deliveryWeekday','orderWeekday','minOrder','maxDaily','minDays','maxDays'
+].forEach(id=>{
+  const el=$(id);
+  if(!el) return;
+  el.addEventListener('input',markSettingsDirty);
+  el.addEventListener('change',markSettingsDirty);
+});
+
+/* 落單：有改動時根據每日份量決定「立即計算」按鈕狀態 */
+[
+  'startDate','mode','fixedDays','highFat','lowFatA','lowFatB','heart','liver','secondOrgan','bone'
+].forEach(id=>{
+  const el=$(id);
+  if(!el) return;
+  el.addEventListener('input',markOrderDirty);
+  el.addEventListener('change',markOrderDirty);
+});
+document.addEventListener('input',event=>{
+  if(event.target.matches('[data-inv-cat]')) markOrderDirty();
+});
+
+document.querySelectorAll('.subtab').forEach(button=>button.addEventListener('click',()=>{
+  const key=button.dataset.subtab;
+  document.querySelectorAll('.subtab').forEach(x=>{
+    const active=x===button;
+    x.classList.toggle('active',active);
+    x.setAttribute('aria-selected',active?'true':'false');
+  });
+  document.querySelectorAll('.subpanel').forEach(x=>x.classList.toggle('active',x.dataset.subpanel===key));
+  closeAllChoiceMenus();
+  closeDatePicker();
+  syncFixedAction();
+}));
+
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); $(b.dataset.tab).classList.add('active');
+  closeAllChoiceMenus();
+  closeDatePicker();
+  syncFixedAction();
+}));
+$('dateControl').setAttribute('aria-haspopup','dialog');
+$('dateControl').setAttribute('aria-expanded','false');
+$('dateControl').addEventListener('click',()=>{
+  if($('calendarPopup').hidden) openDatePicker();
+  else closeDatePicker();
+});
+$('calPrev').addEventListener('click',()=>{
+  calendarView.setMonth(calendarView.getMonth()-1);
+  renderCalendar();
+});
+$('calNext').addEventListener('click',()=>{
+  calendarView.setMonth(calendarView.getMonth()+1);
+  renderCalendar();
+});
+$('calToday').addEventListener('click',()=>selectCalendarDate(isoLocalDate(new Date())));
+$('calClose').addEventListener('click',closeDatePicker);
+$('calendarDays').addEventListener('click',(event)=>{
+  const day=event.target.closest('[data-date]');
+  if(day) selectCalendarDate(day.dataset.date);
+});
+document.addEventListener('pointerdown',(event)=>{
+  const dateWrap=$('dateControl').closest('.date-wrap');
+  if(!$('calendarPopup').hidden && !dateWrap.contains(event.target)) closeDatePicker();
+  if(!event.target.closest('.choice-wrap')) closeAllChoiceMenus();
+});
+document.addEventListener('keydown',(event)=>{
+  if(event.key==='Escape'){
+    if(!$('calendarPopup').hidden){
+      closeDatePicker();
+      $('dateControl').focus({preventScroll:true});
+    }
+    closeAllChoiceMenus();
+  }
+});
+$('mode').addEventListener('change',()=>{$('fixedWrap').style.display=$('mode').value==='fixed'?'block':'none'});
+
+$('clearDailyBtn').addEventListener('click',()=>{
+  ['gHigh','gLowA','gLowB','gHeart','gLiver','gSecond','gBone'].forEach(id=>{
+    const el=$(id);
+    if(el) el.value='';
+  });
+  markSettingsDirty();
+});
+
+$('maxDailyUnlimitedBtn').addEventListener('click',()=>{
+  applyMaxDailyUnlimited(!isMaxDailyUnlimited());
+  markSettingsDirty();
+});
+$('calcBtn').addEventListener('click',()=>{renderResult();});
+
+$('saveBtn').addEventListener('click',()=>{
+  save();
+  setActionState('saveBtn',false);
+  $('saveBtn').textContent='已儲存 ✓';
+  setTimeout(()=>$('saveBtn').textContent='儲存',1200);
+});
+$('savePricesBtn').addEventListener('click',()=>{
+  // Commit the staged per-category order only on explicit Price List save.
+  applyPendingProductOrders();
+  Object.entries(pendingPriceChanges).forEach(([id,value])=>{
+    const product=pById(id);
+    if(product && value!=='' && Number.isFinite(Number(value))) product.price=Number(value);
+  });
+  pendingPriceChanges={};
+  save();populate();
+  setActionState('savePricesBtn',false);
+  $('savePricesBtn').textContent='已儲存 ✓';
+  setTimeout(()=>$('savePricesBtn').textContent='儲存',1200);
+});
+load(); populate(); refreshAutoStartDate(); initActionStates(); syncFixedAction(); initRecipe();
+setInterval(refreshAutoStartDate,60000);
+</script>
+</body>
+</html>
